@@ -572,6 +572,12 @@ ________________________________________Common Base 2026 5 (Do Not Use): &common
         font-size: var(--h5-font-size);
         font-weight: 400;
       }
+      /* Plain states get the Entity card's big number. */
+      .value .state {
+        font-size: var(--h3-font-size);
+        font-weight: var(--h3-font-weight);
+        line-height: normal;
+      }
 
 
   # ---------------------------------------------------------------------------
