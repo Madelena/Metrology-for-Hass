@@ -965,21 +965,11 @@ ________________________________________Common Base 2026 5 (Do Not Use): &common
       :host(.type-weather-forecast.tile.wide) ha-card {
         aspect-ratio: 2;
       }
-      /* Laid out like a big-number Live Tile: temperature top-left with
-         the condition and attribute under it, name bottom-left, icon
-         bottom-right. A wide tile adds the forecast on the right half. */
       :host(.type-weather-forecast.tile) .content {
         position: absolute;
         inset: 0;
         display: grid;
-        grid-template-columns: 1fr auto;
-        grid-template-rows: auto auto auto 1fr auto;
-        grid-template-areas: "temp temp" "state state" "attr attr" ". ." "name icon";
-        align-items: end;
         padding: 0 !important;
-      }
-      :host(.type-weather-forecast.tile.wide) .content {
-        right: 50%;
       }
       :host(.type-weather-forecast.tile) .info,
       :host(.type-weather-forecast.tile) .name-state,
@@ -989,24 +979,12 @@ ________________________________________Common Base 2026 5 (Do Not Use): &common
       :host(.type-weather-forecast.tile) .icon-image {
         grid-area: icon;
         margin: 0;
-        padding: 4px 8px 4px 4px;
-        width: 28px;
-        height: 28px;
         min-width: 0;
-      }
-      :host(.type-weather-forecast.tile) .icon-image > * {
-        width: 28px;
-        height: 28px;
-        --mdc-icon-size: 28px;
       }
       :host(.type-weather-forecast.tile) .temp-attribute .temp {
         grid-area: temp;
-        padding: 4px 12px 0 !important;
         margin: 0 !important;
-        font-size: var(--h3-font-size);
-        font-weight: var(--h3-font-weight);
-        line-height: var(--h3-line-height, 1.2);
-        text-align: left;
+        white-space: nowrap;
       }
       :host(.type-weather-forecast.tile) .temp-attribute .temp span {
         position: static;
@@ -1016,36 +994,106 @@ ________________________________________Common Base 2026 5 (Do Not Use): &common
         color: var(--primary-text-color);
       }
       :host(.type-weather-forecast.tile) .name-state .state,
-      :host(.type-weather-forecast.tile) .attribute {
+      :host(.type-weather-forecast.tile) .attribute,
+      :host(.type-weather-forecast.tile) .name-state .name {
         display: block !important;
-        padding: 0 12px;
+        box-sizing: border-box;
         font-size: var(--body-font-size);
         font-weight: var(--body-font-weight);
         line-height: var(--body-line-height);
         color: var(--primary-text-color);
-        opacity: 0.67;
-        text-align: left;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
       }
-      :host(.type-weather-forecast.tile) .name-state .state {
+      /* Square: laid out like the live_tile button-card template, with the
+         condition icon and temperature centred, the condition bottom-left
+         and the attribute bottom-right. */
+      :host(.type-weather-forecast.tile:not(.wide)) .content {
+        grid-template-columns: 1fr auto auto 1fr;
+        grid-template-rows: 1fr auto;
+        grid-template-areas: ". icon temp ." "foot foot foot foot";
+        align-items: center;
+      }
+      :host(.type-weather-forecast.tile:not(.wide)) .icon-image {
+        justify-self: end;
+        padding: 8px 0 0;
+        width: 40px;
+        height: 40px;
+      }
+      :host(.type-weather-forecast.tile:not(.wide)) .icon-image > * {
+        width: 40px;
+        height: 40px;
+        --mdc-icon-size: 40px;
+      }
+      :host(.type-weather-forecast.tile:not(.wide)) .temp-attribute .temp {
+        justify-self: start;
+        padding: 4px 0 2px 8px !important;
+        font-size: var(--h2-font-size);
+        font-weight: var(--h2-font-weight);
+        line-height: normal;
+      }
+      :host(.type-weather-forecast.tile:not(.wide)) .name-state .state,
+      :host(.type-weather-forecast.tile:not(.wide)) .attribute {
+        grid-area: foot;
+        align-self: end;
+        max-width: 50%;
+      }
+      :host(.type-weather-forecast.tile:not(.wide)) .name-state .state {
+        justify-self: start;
+        padding: 4px 4px 10px 12px;
+      }
+      :host(.type-weather-forecast.tile:not(.wide)) .attribute {
+        justify-self: end;
+        padding: 4px 12px 10px 4px;
+        opacity: 0.5;
+      }
+      :host(.type-weather-forecast.tile:not(.wide)) .name-state .name {
+        display: none !important;
+      }
+      /* Wide: laid out like the live_tile_card template on the left half,
+         with the temperature top-left, the condition and attribute under
+         it, the name bottom-left and the icon bottom-right. The forecast
+         fills the right half. */
+      :host(.type-weather-forecast.tile.wide) .content {
+        right: 50%;
+        grid-template-columns: 1fr auto;
+        grid-template-rows: auto auto auto 1fr auto;
+        grid-template-areas: "temp temp" "state state" "attr attr" ". ." "name icon";
+        align-items: end;
+      }
+      :host(.type-weather-forecast.tile.wide) .icon-image {
+        padding: 4px 8px 4px 4px;
+        width: 28px;
+        height: 28px;
+      }
+      :host(.type-weather-forecast.tile.wide) .icon-image > * {
+        width: 28px;
+        height: 28px;
+        --mdc-icon-size: 28px;
+      }
+      :host(.type-weather-forecast.tile.wide) .temp-attribute .temp {
+        padding: 4px 12px 0 !important;
+        text-align: left;
+        font-size: var(--h3-font-size);
+        font-weight: var(--h3-font-weight);
+        line-height: var(--h3-line-height, 1.2);
+      }
+      :host(.type-weather-forecast.tile.wide) .name-state .state,
+      :host(.type-weather-forecast.tile.wide) .attribute {
+        padding: 0 12px;
+        text-align: left;
+        opacity: 0.67;
+      }
+      :host(.type-weather-forecast.tile.wide) .name-state .state {
         grid-area: state;
       }
-      :host(.type-weather-forecast.tile) .attribute {
+      :host(.type-weather-forecast.tile.wide) .attribute {
         grid-area: attr;
       }
-      :host(.type-weather-forecast.tile) .name-state .name {
+      :host(.type-weather-forecast.tile.wide) .name-state .name {
         grid-area: name;
-        display: block !important;
         padding: 4px 4px 10px 12px;
-        font-size: var(--body-font-size);
-        color: var(--primary-text-color);
-        line-height: var(--body-line-height);
-        text-align: left;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
       }
       :host(.type-weather-forecast.tile) .forecast {
         display: none;
