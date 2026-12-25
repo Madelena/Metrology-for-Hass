@@ -1,4 +1,7 @@
-![Metrology 3.0: a Workspace dashboard of Live Tiles in dark and light modes, with a more-info dialog](images/metrology-3.png)
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="images/metrology-3-light.png">
+  <img alt="Metrology 3.0: a Workspace dashboard of Live Tiles in dark and light modes, with a more-info dialog" src="images/metrology-3.png">
+</picture>
 
 # Metrology for Home Assistant
 
