@@ -1000,15 +1000,20 @@ ________________________________________Common Base 5 (Do Not Use): &common-uix-
       :host(.type-media-control.tile) .icon-name ha-state-icon {
         padding-right: 0;
       }
-      /* Album art fills the tile, centered, with no color gradient over it. */
+      /* Album art fills the tile, centered. */
       :host(.type-media-control.tile) .image {
         left: 0;
         right: 0;
         width: 100% !important;
         background-position: center !important;
       }
+      /* A flat darkening over the art, in place of the color gradient,
+         so the white text and controls stay readable. */
       :host(.type-media-control.tile) .color-gradient {
-        display: none;
+        left: 0;
+        right: 0;
+        width: 100% !important;
+        background: rgba(0, 0, 0, .4) !important;
       }
       /* Progress is a flat 4px bar along the bottom edge. */
       :host(.type-media-control.tile) ha-slider {
