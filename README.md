@@ -6,7 +6,7 @@ Metrology is a practical series of app customizations and redesigns aimed at bri
 
 [Home Assistant](https://www.home-assistant.io/) is an open source home automation server that integrates nearly 2000 existing IoT services into one powerful, private, and unified user interface. It is perfect to run on a Raspberry Pi or a local server.
 
-Here is a collection of themes, tweaks, and template buttons to make your Home Assistant look bold, modern, and clean.
+Here is a collection of themes and tweaks to make your Home Assistant look bold, modern, and clean.
 
 **Version 3.0** is rebuilt for the Home Assistant 2026 frontend. It restyles the built-in cards and dialogs with [UIX](https://uix.lf.technology) instead of card-mod, and it can turn built-in cards into Live Tiles. See [What's New in 3.0](#whats-new-in-30).
 
@@ -26,7 +26,6 @@ To check out what this theme is capable of, check out my [Home Assistant config]
   - [How to Install the Theme](#how-to-install-the-theme)
   - [Upgrading from the card-mod Edition](#upgrading-from-the-card-mod-edition)
 - [Live Tiles from Built-in Cards](#live-tiles-from-built-in-cards)
-- [Live Tile Templates](#live-tile-templates)
 - [Credits](#credits)
 
 ## Metro + Fluent Themes
@@ -178,48 +177,6 @@ A few things to know:
 - Home Assistant sets minimum sizes. A Tile card is at least 6 columns wide, and a Weather Forecast card showing the forecast is at least 3 rows tall. Use 12×4 for a wide Weather Forecast tile.
 - Only use the `tile` class on vertical Tile cards. The section grid can't tell whether a Tile card is vertical, so a horizontal one gets stretched.
 - Other cards in the same section keep their normal height.
-
-## Live Tile Templates
-
-This is for advanced users only. If you don't know how to edit YAML, this will be rather difficult.
-
-TBD. Includes button-card templates in the form of Live Tiles. Watch this repo for updates.
-
-### Title Card
-
-
-### Header Card
-
-
-### Live Tile
-
-
-### Live Tile Card
-
-
-### Live Tile Media Player Card
-
-
-### Mini Graph Card
-
-
-### Light Group Card
-
-
-### Light Slider Card
-
-
-### Hue Scene Card and Card Mini
-
-
-### How to use wider Live Tiles
-
-
-### CSS Variables for your custom cards
-
-
-
-
 
 ## Credits
 
