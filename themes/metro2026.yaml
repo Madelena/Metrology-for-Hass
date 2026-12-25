@@ -585,7 +585,8 @@ ________________________________________Common Base 2026 5 (Do Not Use): &common
   # ---------------------------------------------------------------------------
   # Add "uix: class: tile" to turn a Button, Entity, Sensor, Light,
   # Thermostat, Humidifier, Gauge, Media Control, Weather Forecast or Tile
-  # card into a Live Tile. Add "wide" for a 2:1 tile.
+  # card into a Live Tile. Add "wide" for a 2:1 tile, or on a Weather
+  # Forecast card, for a square tile with the forecast.
 
   uix-card-yaml: |
     .: |
@@ -673,9 +674,13 @@ ________________________________________Common Base 2026 5 (Do Not Use): &common
       /* Tile card as a Live Tile, only in the vertical layout: icon
          centred in its circle, name and state bottom-left. With
          features, the name moves to the top so they don't overlap. */
-      /* Metro squares off pills, but the Tile icon stays a circle. */
+      /* Metro squares off pills, but the Tile icon and its badge stay
+         circles. */
       :host(.type-tile) ha-tile-icon {
         --ha-tile-icon-border-radius: 50%;
+      }
+      :host(.type-tile) ha-tile-badge {
+        --ha-border-radius-md: 50%;
       }
       {% if config.type == 'tile' and config.vertical %}
       :host(.type-tile.tile) ha-card {
@@ -968,9 +973,6 @@ ________________________________________Common Base 2026 5 (Do Not Use): &common
         display: block;
         padding: 0 !important;
       }
-      :host(.type-weather-forecast.tile.wide) ha-card {
-        aspect-ratio: 2;
-      }
       :host(.type-weather-forecast.tile) .content {
         position: absolute;
         inset: 0;
@@ -987,17 +989,23 @@ ________________________________________Common Base 2026 5 (Do Not Use): &common
         margin: 0;
         min-width: 0;
       }
+      /* Closes the space HA puts between the number and the unit. */
       :host(.type-weather-forecast.tile) .temp-attribute .temp {
         grid-area: temp;
+        display: flex;
+        align-items: baseline;
+        word-spacing: -1em;
         margin: 0 !important;
         white-space: nowrap;
       }
+      /* Small unit, like the Entity card's. */
       :host(.type-weather-forecast.tile) .temp-attribute .temp span {
         position: static;
-        font-size: inherit;
-        font-weight: inherit;
-        margin: 0;
-        color: var(--primary-text-color);
+        font-size: var(--h6-font-size);
+        font-weight: 700;
+        margin: 0 0 0 2px;
+        color: var(--secondary-text-color);
+        text-transform: uppercase;
       }
       :host(.type-weather-forecast.tile) .name-state .state,
       :host(.type-weather-forecast.tile) .attribute,
@@ -1017,8 +1025,8 @@ ________________________________________Common Base 2026 5 (Do Not Use): &common
          and the attribute bottom-right. */
       :host(.type-weather-forecast.tile:not(.wide)) .content {
         grid-template-columns: 1fr auto auto 1fr;
-        grid-template-rows: 1fr auto;
-        grid-template-areas: ". icon temp ." "foot foot foot foot";
+        grid-template-rows: 1fr;
+        grid-template-areas: ". icon temp .";
         align-items: center;
       }
       :host(.type-weather-forecast.tile:not(.wide)) .icon-image {
@@ -1028,8 +1036,9 @@ ________________________________________Common Base 2026 5 (Do Not Use): &common
         height: 40px;
       }
       :host(.type-weather-forecast.tile:not(.wide)) .icon-image > * {
-        width: 40px;
-        height: 40px;
+        flex: none;
+        width: 40px !important;
+        height: 40px !important;
         --mdc-icon-size: 40px;
       }
       :host(.type-weather-forecast.tile:not(.wide)) .temp-attribute .temp {
@@ -1039,9 +1048,11 @@ ________________________________________Common Base 2026 5 (Do Not Use): &common
         font-weight: var(--h2-font-weight);
         line-height: normal;
       }
+      /* The labels overlay the bottom of the one row, so the icon and
+         temperature stay centred on the whole tile. */
       :host(.type-weather-forecast.tile:not(.wide)) .name-state .state,
       :host(.type-weather-forecast.tile:not(.wide)) .attribute {
-        grid-area: foot;
+        grid-area: 1 / 1 / 2 / 5;
         align-self: end;
         max-width: 50%;
       }
@@ -1057,12 +1068,11 @@ ________________________________________Common Base 2026 5 (Do Not Use): &common
       :host(.type-weather-forecast.tile:not(.wide)) .name-state .name {
         display: none !important;
       }
-      /* Wide: laid out like the live_tile_card template on the left half,
-         with the temperature top-left, the condition and attribute under
-         it, the name bottom-left and the icon bottom-right. The forecast
-         fills the right half. */
+      /* Wide: laid out like the live_tile_card template, with the
+         temperature top-left, the condition and attribute under it, the
+         name bottom-left and the icon bottom-right. The forecast runs the
+         full width above the name. */
       :host(.type-weather-forecast.tile.wide) .content {
-        right: 50%;
         grid-template-columns: 1fr auto;
         grid-template-rows: auto auto auto 1fr auto;
         grid-template-areas: "temp temp" "state state" "attr attr" ". ." "name icon";
@@ -1107,11 +1117,11 @@ ________________________________________Common Base 2026 5 (Do Not Use): &common
       :host(.type-weather-forecast.tile.wide) .forecast {
         display: flex;
         position: absolute;
-        top: 0;
-        bottom: 0;
-        left: 50%;
+        top: auto;
+        bottom: 48px;
+        left: 0;
         right: 0;
-        padding: 12px 12px 10px 0 !important;
+        padding: 0 12px !important;
         margin: 0;
         justify-content: space-between;
         align-items: center;
@@ -1298,8 +1308,9 @@ ________________________________________Common Base 2026 5 (Do Not Use): &common
       }
       {% endif %}
     hui-graph-header-footer$hui-graph-base$: |
+      /* Same shade as the accent band under the name. */
       .fill {
-        opacity: 0.15;
+        opacity: 0.15 !important;
       }
     ha-markdown$: |
       h1 {
