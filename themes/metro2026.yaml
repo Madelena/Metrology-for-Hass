@@ -1081,9 +1081,10 @@ ________________________________________Common Base 2026 5 (Do Not Use): &common
       {% set hi = config.max | default(100) | float(100) %}
       {% set f = ((v - lo) / (hi - lo)) if hi > lo else 0 %}
       {% set f = [[f, 0] | max, 1] | min %}
-      /* With a needle: the same 270 degree track, and a dot in place of the
-         needle. HA turns the needle for a half circle, so the angle is
-         worked out here from the entity. */
+      /* With a needle: the same 270 degree track, and a tiny dot inside it
+         in place of the needle, small so it doesn't read as a handle. HA
+         turns the needle for a half circle, so the angle is worked out here
+         from the entity. */
       svg.gauge {
         overflow: visible;
         margin-bottom: 25%;
@@ -1092,13 +1093,13 @@ ________________________________________Common Base 2026 5 (Do Not Use): &common
         d: path("M -18.856 18.856 A 26.667 26.667 0 1 1 18.856 18.856");
         transform: scale(1.5);
         stroke-width: 4.4 !important;
-        stroke-linecap: round;
+        stroke-linecap: round !important;
       }
       .level {
         display: none;
       }
       .needle {
-        d: path("M -43.5 0 A 3.5 3.5 0 1 0 -36.5 0 A 3.5 3.5 0 1 0 -43.5 0 Z");
+        d: path("M -41.5 0 A 1.5 1.5 0 1 0 -38.5 0 A 1.5 1.5 0 1 0 -41.5 0 Z");
         transform: rotate({{ (270 * f - 45) | round(1) }}deg) !important;
         fill: var(--primary-text-color);
       }
