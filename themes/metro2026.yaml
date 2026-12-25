@@ -604,11 +604,6 @@ ________________________________________Common Base 2026 5 (Do Not Use): &common
         font-size: inherit;
         font-weight: inherit;
       }
-      /* Tiles with features: name on top, features at the bottom. */
-      ha-card:has(hui-card-features) ha-tile-container {
-        --metro-tile-align: flex-start;
-        --metro-tile-padding-top: 10px;
-      }
       ha-card .info {
         line-height: 32px;
         padding-top: 8px;
@@ -652,8 +647,7 @@ ________________________________________Common Base 2026 5 (Do Not Use): &common
       :host(.type-light.tile) ha-card,
       :host(.type-thermostat.tile) ha-card,
       :host(.type-humidifier.tile) ha-card,
-      :host(.type-gauge.tile) ha-card,
-      :host(.type-tile.tile) ha-card {
+      :host(.type-gauge.tile) ha-card {
         aspect-ratio: 1;
       }
       :host(.type-button.tile.wide) ha-card,
@@ -661,8 +655,7 @@ ________________________________________Common Base 2026 5 (Do Not Use): &common
       :host(.type-light.tile.wide) ha-card,
       :host(.type-thermostat.tile.wide) ha-card,
       :host(.type-humidifier.tile.wide) ha-card,
-      :host(.type-gauge.tile.wide) ha-card,
-      :host(.type-tile.tile.wide) ha-card {
+      :host(.type-gauge.tile.wide) ha-card {
         aspect-ratio: 2;
       }
       /* In Sections the grid sets the height, so a full width turns the
@@ -671,17 +664,28 @@ ________________________________________Common Base 2026 5 (Do Not Use): &common
         width: 100%;
         box-sizing: border-box;
       }
-      /* Tile card as a Live Tile: icon centred, name and state bottom-left.
-         With features, the name moves to the top so they don't overlap. */
+      /* Tile card as a Live Tile, only in the vertical layout: icon
+         centred in its circle, name and state bottom-left. With
+         features, the name moves to the top so they don't overlap. */
+      /* Metro squares off pills, but the Tile icon stays a circle. */
+      :host(.type-tile) ha-tile-icon {
+        --ha-tile-icon-border-radius: 50%;
+      }
+      {% if config.type == 'tile' and config.vertical %}
+      :host(.type-tile.tile) ha-card {
+        aspect-ratio: 1;
+      }
+      :host(.type-tile.tile.wide) ha-card {
+        aspect-ratio: 2;
+      }
       :host(.type-tile.tile) ha-tile-icon {
         position: absolute;
         top: 50%;
         left: 50%;
         transform: translate(-50%, -50%);
-        --tile-icon-size: 48px;
-        --mdc-icon-size: 40px;
-        --tile-icon-opacity: 0;
-        --tile-icon-hover-opacity: 0.1;
+        margin: 0;
+        --tile-icon-size: 56px;
+        --mdc-icon-size: 32px;
       }
       :host(.type-tile.tile) ha-tile-info {
         position: absolute;
@@ -689,11 +693,13 @@ ________________________________________Common Base 2026 5 (Do Not Use): &common
         right: 0;
         bottom: 0;
         padding: 12px;
+        text-align: left;
       }
       :host(.type-tile.tile) ha-card:has(hui-card-features) ha-tile-info {
         top: 0;
         bottom: auto;
       }
+      {% endif %}
       :host(.type-button.tile) ha-card:has(ha-state-icon[data-state="on"]) {
         background: var(--primary-color);
       }
@@ -748,11 +754,14 @@ ________________________________________Common Base 2026 5 (Do Not Use): &common
       }
       :host(.type-entity.tile) .info {
         order: 3;
-        padding: 10px 12px !important;
+        padding: 8px 12px 0 !important;
         margin-top: 0;
       }
-      :host(.type-entity.tile:not(.large)) .value {
-        font-size: var(--h2-font-size);
+      /* Same big number as the Sensor tile. */
+      :host(.type-entity.tile) .value {
+        font-size: var(--h3-font-size);
+        font-weight: var(--h3-font-weight);
+        white-space: nowrap;
       }
       :host(.type-entity.tile) hui-graph-header-footer {
         border-bottom: 48px solid rgba(var(--rgb-accent-color), .15);
@@ -956,77 +965,87 @@ ________________________________________Common Base 2026 5 (Do Not Use): &common
       :host(.type-weather-forecast.tile.wide) ha-card {
         aspect-ratio: 2;
       }
+      /* Laid out like a big-number Live Tile: temperature top-left with
+         the condition and attribute under it, name bottom-left, icon
+         bottom-right. A wide tile adds the forecast on the right half. */
       :host(.type-weather-forecast.tile) .content {
         position: absolute;
         inset: 0;
-        display: block;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        grid-template-rows: auto auto auto 1fr auto;
+        grid-template-areas: "temp temp" "state state" "attr attr" ". ." "name icon";
+        align-items: end;
         padding: 0 !important;
       }
       :host(.type-weather-forecast.tile.wide) .content {
         right: 50%;
       }
+      :host(.type-weather-forecast.tile) .info,
+      :host(.type-weather-forecast.tile) .name-state,
+      :host(.type-weather-forecast.tile) .temp-attribute {
+        display: contents;
+      }
       :host(.type-weather-forecast.tile) .icon-image {
-        position: absolute;
-        top: 12px;
-        right: 12px;
+        grid-area: icon;
         margin: 0;
-        width: 40px;
-        height: 40px;
+        padding: 4px 8px 4px 4px;
+        width: 28px;
+        height: 28px;
         min-width: 0;
       }
       :host(.type-weather-forecast.tile) .icon-image > * {
-        width: 40px;
-        height: 40px;
-      }
-      :host(.type-weather-forecast.tile) .info {
-        display: block;
-        padding: 0 !important;
-      }
-      :host(.type-weather-forecast.tile) .temp-attribute {
-        position: absolute;
-        top: 4px;
-        left: 12px;
-        text-align: left;
+        width: 28px;
+        height: 28px;
+        --mdc-icon-size: 28px;
       }
       :host(.type-weather-forecast.tile) .temp-attribute .temp {
-        font-size: var(--h1-font-size);
-        font-weight: var(--h1-font-weight);
-        line-height: 1.2;
-        padding-right: 0 !important;
-        margin-right: 0 !important;
+        grid-area: temp;
+        padding: 4px 12px 0 !important;
+        margin: 0 !important;
+        font-size: var(--h3-font-size);
+        font-weight: var(--h3-font-weight);
+        line-height: var(--h3-line-height, 1.2);
+        text-align: left;
       }
       :host(.type-weather-forecast.tile) .temp-attribute .temp span {
         position: static;
-        font-size: var(--h4-font-size);
-        font-weight: var(--h1-font-weight);
-        vertical-align: top;
-        margin-left: -4px;
+        font-size: inherit;
+        font-weight: inherit;
+        margin: 0;
         color: var(--primary-text-color);
       }
+      :host(.type-weather-forecast.tile) .name-state .state,
       :host(.type-weather-forecast.tile) .attribute {
         display: block !important;
-        font-size: var(--body-font-size);
-        color: var(--secondary-text-color);
-        white-space: nowrap;
-      }
-      :host(.type-weather-forecast.tile) .name-state {
-        position: absolute;
-        left: 12px;
-        right: 12px;
-        bottom: 10px;
-        display: block;
-      }
-      :host(.type-weather-forecast.tile) .name-state .state {
+        padding: 0 12px;
         font-size: var(--body-font-size);
         font-weight: var(--body-font-weight);
-        color: var(--secondary-text-color);
         line-height: var(--body-line-height);
+        color: var(--primary-text-color);
+        opacity: 0.67;
+        text-align: left;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      :host(.type-weather-forecast.tile) .name-state .state {
+        grid-area: state;
+      }
+      :host(.type-weather-forecast.tile) .attribute {
+        grid-area: attr;
       }
       :host(.type-weather-forecast.tile) .name-state .name {
+        grid-area: name;
         display: block !important;
+        padding: 4px 4px 10px 12px;
         font-size: var(--body-font-size);
         color: var(--primary-text-color);
         line-height: var(--body-line-height);
+        text-align: left;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
       }
       :host(.type-weather-forecast.tile) .forecast {
         display: none;
@@ -1161,11 +1180,6 @@ ________________________________________Common Base 2026 5 (Do Not Use): &common
     ha-state-control-climate-humidity$: *metro-dial
     ha-state-control-water_heater-temperature$: *metro-dial
     ha-state-control-humidifier-humidity$: *metro-dial
-    ha-tile-container$: |
-      .content:not(.vertical) {
-        align-items: var(--metro-tile-align, center);
-        padding-top: var(--metro-tile-padding-top, 0);
-      }
     ha-gauge$: |
       .levels-base,
       .value,
