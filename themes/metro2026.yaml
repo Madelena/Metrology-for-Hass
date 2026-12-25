@@ -573,8 +573,8 @@ ________________________________________Common Base 2026 5 (Do Not Use): &common
   # ---------------------------------------------------------------------------
   # Same as metro.yaml.
   #
-  # TODO: Restyle Button, Light, Media Control, Thermostat, Gauge, Weather
-  # forecast, the graph legends, Calendar and Markdown for HA 2026.12.
+  # TODO: Restyle Thermostat, Gauge, the graph legends, Calendar and the
+  # Markdown no-header padding for HA 2026.12.
 
   uix-card-yaml: |
     .: |
@@ -637,16 +637,14 @@ ________________________________________Common Base 2026 5 (Do Not Use): &common
       :host(.type-entity.tile) ha-card,
       :host(.type-light.tile) ha-card,
       :host(.type-thermostat.tile) ha-card,
-      :host(.type-gauge.tile) ha-card,
-      :host([narrow].type-weather-forecast.tile) ha-card {
+      :host(.type-gauge.tile) ha-card {
         aspect-ratio: 1;
       }
       :host(.type-button.tile.wide) ha-card,
       :host(.type-entity.tile.wide) ha-card,
       :host(.type-light.tile.wide) ha-card,
       :host(.type-thermostat.tile.wide) ha-card,
-      :host(.type-gauge.tile.wide) ha-card,
-      :host([narrow].type-weather-forecast.tile.wide) ha-card {
+      :host(.type-gauge.tile.wide) ha-card {
         aspect-ratio: 2;
       }
       :host(.type-button.tile) ha-card:has(ha-state-icon[data-state="on"]) {
@@ -850,64 +848,127 @@ ________________________________________Common Base 2026 5 (Do Not Use): &common
         padding-right: 0;
       }
       :host(.type-weather-forecast.tile) ha-card {
-        justify-content: space-between;
+        aspect-ratio: 1;
+        position: relative;
+        overflow: hidden;
+        display: block;
+        padding: 0 !important;
+      }
+      :host(.type-weather-forecast.tile.wide) ha-card {
+        aspect-ratio: 2;
       }
       :host(.type-weather-forecast.tile) .content {
-        flex-direction: row-reverse;
+        position: absolute;
+        inset: 0;
+        display: block;
+        padding: 0 !important;
+      }
+      :host(.type-weather-forecast.tile.wide) .content {
+        right: 50%;
       }
       :host(.type-weather-forecast.tile) .icon-image {
-        margin-left: 16px;
-        margin-right: 0;
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        margin: 0;
+        width: 40px;
+        height: 40px;
+        min-width: 0;
       }
-      :host([narrow].type-weather-forecast.tile) .info {
-        padding-top: 0;
-        flex-direction: column;
+      :host(.type-weather-forecast.tile) .icon-image > * {
+        width: 40px;
+        height: 40px;
       }
       :host(.type-weather-forecast.tile) .info {
-        padding-top: 0;
-      }
-      :host(.type-weather-forecast.tile) .state,
-      :host(.type-weather-forecast.tile) .temp-attribute .temp {
-        font-size: var(--h1-font-size);
-        line-height: 1.4;
-        font-weight: var(--h1-font-weight);
-      }
-      :host(.type-weather-forecast.tile) .name-state {
-        display: flex;
-        flex-direction: column-reverse;
-      }
-      :host([narrow].type-weather-forecast.tile) .state {
-        font-size: var(--h1-font-size) !important;
+        display: block;
+        padding: 0 !important;
       }
       :host(.type-weather-forecast.tile) .temp-attribute {
-        display: flex;
-        align-self: flex-end;
-      }
-      :host([narrow].type-weather-forecast.tile) .temp-attribute {
+        position: absolute;
+        top: 4px;
+        left: 12px;
         text-align: left;
-        flex-direction: row;
-        display: flex;
-        align-self: flex-start;
       }
       :host(.type-weather-forecast.tile) .temp-attribute .temp {
-        font-size: var(--body-font-size);
-        font-weight: var(--body-font-weight);
-      }
-      :host([narrow].type-weather-forecast.tile) .temp-attribute .temp {
-        font-size: var(--body-font-size);
-        font-weight: var(--body-font-weight);
-        padding-right: 8px;
+        font-size: var(--h1-font-size);
+        font-weight: var(--h1-font-weight);
+        line-height: 1.2;
+        padding-right: 0 !important;
+        margin-right: 0 !important;
       }
       :host(.type-weather-forecast.tile) .temp-attribute .temp span {
-        font-size: var(--body-font-size) !important;
-        font-weight: var(--body-font-weight) !important;
-        color: var(--secondary-text-color);
-        top: auto;
+        position: static;
+        font-size: var(--h4-font-size);
+        font-weight: var(--h1-font-weight);
+        vertical-align: top;
+        margin-left: -4px;
+        color: var(--primary-text-color);
       }
-      :host(.type-weather-forecast.tile) .name,
       :host(.type-weather-forecast.tile) .attribute {
-        font-size: var(--body-font-size) !important;
+        display: block !important;
+        font-size: var(--body-font-size);
+        color: var(--secondary-text-color);
+        white-space: nowrap;
+      }
+      :host(.type-weather-forecast.tile) .name-state {
+        position: absolute;
+        left: 12px;
+        right: 12px;
+        bottom: 10px;
+        display: block;
+      }
+      :host(.type-weather-forecast.tile) .name-state .state {
+        font-size: var(--body-font-size);
+        font-weight: var(--body-font-weight);
+        color: var(--secondary-text-color);
         line-height: var(--body-line-height);
+      }
+      :host(.type-weather-forecast.tile) .name-state .name {
+        display: block !important;
+        font-size: var(--body-font-size);
+        color: var(--primary-text-color);
+        line-height: var(--body-line-height);
+      }
+      :host(.type-weather-forecast.tile) .forecast {
+        display: none;
+      }
+      :host(.type-weather-forecast.tile.wide) .forecast {
+        display: flex;
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 50%;
+        right: 0;
+        padding: 12px 12px 10px 0 !important;
+        margin: 0;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0;
+      }
+      :host(.type-weather-forecast.tile.wide) .forecast-item {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        padding: 0;
+      }
+      :host(.type-weather-forecast.tile.wide) .forecast-item-label {
+        font-size: var(--h6-font-size);
+        text-transform: uppercase;
+        color: var(--secondary-text-color);
+      }
+      :host(.type-weather-forecast.tile.wide) .forecast-image-icon > * {
+        width: 32px;
+        height: 32px;
+      }
+      :host(.type-weather-forecast.tile.wide) .forecast .temp {
+        font-size: var(--body-font-size);
+      }
+      :host(.type-weather-forecast.tile.wide) .forecast .templow {
+        font-size: var(--body-font-size);
+        color: var(--secondary-text-color);
       }
       :host(.type-markdown.header) ha-card {
         background: none;
