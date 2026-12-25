@@ -154,6 +154,13 @@ ________________________________________Common Base 2026 (Do Not Use): &common-c
   # masonry-view-card-margin: "2px 1px" # Temporary fix until layout-card updated
   grid-card-gap: "2px"
 
+  # Square tiles in Sections views at any width: a row is as tall as three
+  # columns are wide, so 3x1, 6x2, 9x3 and 12x4 cards are square. The section
+  # is a container (see uix-grid-section); 44px is its 11 column gaps.
+  ha-section-grid-row-gap: 4px
+  ha-section-grid-column-gap: 4px
+  ha-section-grid-row-height: "calc((100cqw - 44px) / 4 + 8px)"
+
   mush-spacing: 16px
   mush-icon-border-radius: 32px
 
@@ -573,8 +580,8 @@ ________________________________________Common Base 2026 5 (Do Not Use): &common
   # ---------------------------------------------------------------------------
   # Same as metro.yaml.
   #
-  # TODO: Restyle Thermostat, Gauge, the graph legends, Calendar and the
-  # Markdown no-header padding for HA 2026.12.
+  # TODO: Restyle the graph legends, Calendar and the Markdown no-header
+  # padding for HA 2026.12.
 
   uix-card-yaml: |
     .: |
@@ -669,8 +676,8 @@ ________________________________________Common Base 2026 5 (Do Not Use): &common
       }
       :host(.type-button.tile) ha-state-icon + span,
       :host(.type-light.tile) #info,
-      :host(.type-thermostat.tile) #info,
-      :host(.type-gauge.tile) .name {
+      :host(.type-thermostat.tile) .title,
+      :host(.type-gauge.tile) .title {
         font-size: var(--body-font-size);
         position: absolute;
         bottom: 0;
@@ -747,10 +754,6 @@ ________________________________________Common Base 2026 5 (Do Not Use): &common
         position: absolute;
         right: 12px;
       }
-      :host(.type-thermostat.tile) #slider {
-        max-width: inherit !important;
-        min-width: inherit !important;
-      }
       :host(.type-light.tile) #controls {
         height: calc(100% - 40px);
         display: flex;
@@ -764,25 +767,37 @@ ________________________________________Common Base 2026 5 (Do Not Use): &common
         min-width: 0 !important;
         margin: 0 auto;
       }
-      :host(.type-thermostat.tile) #slider-center {
-        width: 75%;
-        height: 75%;
-        left: 12.5%;
-        top: 12.5%;
+      :host(.type-thermostat.tile) .title {
+        margin: 0;
+        line-height: var(--body-line-height);
+      }
+      :host(.type-thermostat.tile) .container {
+        padding-bottom: 40px;
       }
       :host(.type-light.tile) #slider .light-button {
         width: 40px !important;
         height: 40px;
         --mdc-icon-size: 40px;
       }
+      :host(.type-gauge.tile) ha-card {
+        position: relative;
+      }
+      :host(.type-gauge.tile) .gauge-container {
+        padding: 12px 12px 40px !important;
+        box-sizing: border-box;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
       :host(.type-gauge.tile) ha-gauge {
-        max-width: none;
-        padding-bottom: 50%;
+        width: 75% !important;
+        max-width: none !important;
+        height: auto !important;
       }
-      :host(.type-thermostat.tile) #info #modes {
-        text-align: center;
+      :host(.type-gauge.tile) .title {
+        margin: 0;
+        line-height: var(--body-line-height);
       }
-      :host(.type-thermostat.tile) #slider-center #temperature text,
       :host(.type-gauge.tile) .value-text {
         font-weight: 100;
       }
@@ -1032,13 +1047,17 @@ ________________________________________Common Base 2026 5 (Do Not Use): &common
         height: 8px;
         width: 8px;
       }
+    ha-state-control-climate-temperature$: |
+      ha-big-number {
+        font-weight: var(--h1-font-weight);
+      }
     ha-gauge$: |
-      .dial,
+      .levels-base,
       .value,
       .level {
         stroke-width: 4 !important;
       }
-      .dial {
+      .levels-base {
         stroke: var(--secondary-background-color) !important;
       }
       .text {
@@ -1267,6 +1286,17 @@ ________________________________________Common Base 2026 5 (Do Not Use): &common
         margin-left: 8px !important;
       }
 
+
+
+  # ---------------------------------------------------------------------------
+  # SECTIONS
+  # ---------------------------------------------------------------------------
+  # Makes each section a container, so the row height above can size to it.
+
+  uix-grid-section: |
+    :host {
+      container-type: inline-size;
+    }
 
   # ---------------------------------------------------------------------------
   # SIDEBAR
