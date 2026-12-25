@@ -898,7 +898,7 @@ ________________________________________Common Base 2026 5 (Do Not Use): &common
       }
       :host(.type-media-control.tile) .player {
         flex-direction: column-reverse;
-        padding-bottom: 16px !important;
+        padding: 12px 12px 10px !important;
       }
       :host(.type-media-control.tile) .title-controls {
         padding-top: 0;
@@ -1103,10 +1103,18 @@ ________________________________________Common Base 2026 5 (Do Not Use): &common
         box-shadow: inset 0 0 0 2px currentColor;
       }
     state-history-charts$state-history-chart-line$ha-chart-base$: *metro-chart-legend
-    ha-state-control-climate-temperature$: |
+    ha-state-control-climate-temperature$: &metro-dial |
       ha-big-number {
         font-weight: var(--h1-font-weight);
       }
+      /* Same track as the light card's dial. */
+      ha-control-circular-slider {
+        --control-circular-slider-background: var(--slider-track-color);
+        --control-circular-slider-background-opacity: 1;
+      }
+    ha-state-control-climate-humidity$: *metro-dial
+    ha-state-control-water_heater-temperature$: *metro-dial
+    ha-state-control-humidifier-humidity$: *metro-dial
     ha-tile-container$: |
       .content:not(.vertical) {
         align-items: var(--metro-tile-align, center);
@@ -1119,8 +1127,7 @@ ________________________________________Common Base 2026 5 (Do Not Use): &common
         stroke-width: 4 !important;
       }
       .levels-base {
-        stroke: var(--disabled-color) !important;
-        opacity: 0.3;
+        stroke: var(--slider-track-color) !important;
       }
       /* Without a needle, redraws the arc as a 270 degree dial like the
          light card. The arc keeps the half circle's length (radius 26.667)
