@@ -1,5 +1,5 @@
 # =============================================================================
-# METROLOGY THEMES FOR HOME ASSISTANT (2026 EDITION)
+# METROLOGY THEMES FOR HOME ASSISTANT (VERSION 3.0)
 # =============================================================================
 # Metro and Fluent themes for Home Assistant 2026, built on its Web Awesome
 # design tokens.
@@ -706,6 +706,13 @@ ________________________________________Common Base 5 (Do Not Use): &common-uix-
         padding: 12px;
         text-align: left;
       }
+      /* Name and state sit close together. */
+      :host(.type-tile.tile) ha-tile-info {
+        --ha-tile-info-gap: 0px;
+        --ha-tile-info-primary-line-height: var(--ha-line-height-condensed);
+        --ha-tile-info-primary-min-height: 0px;
+        --ha-tile-info-min-height: 0px;
+      }
       :host(.type-tile.tile) ha-card:has(hui-card-features) ha-tile-info {
         top: 0;
         bottom: auto;
@@ -749,6 +756,27 @@ ________________________________________Common Base 5 (Do Not Use): &common-uix-
       }
       :host(.type-button.tile) ha-state-icon + span {
         width: calc(67% - 24px);
+      }
+      :host(.type-button.tile) ha-card:not(:has(.state)) ha-state-icon + span {
+        width: calc(100% - 24px);
+      }
+      /* Small button tiles (3 of 12 columns) get a smaller icon and label. */
+      :host(.type-button.tile) ha-card {
+        container-type: inline-size;
+      }
+      @container (max-width: 120px) {
+        :host(.type-button.tile) ha-state-icon {
+          width: 28px;
+          --mdc-icon-size: 28px;
+        }
+        :host(.type-button.tile) ha-state-icon:has(+ span) {
+          margin-bottom: 16px;
+        }
+        :host(.type-button.tile) ha-state-icon + span {
+          font-size: var(--ha-font-size-s);
+          padding: 8px;
+          width: calc(100% - 16px);
+        }
       }
       :host(.type-entity.tile) ha-card {
         flex-direction: column-reverse;
@@ -953,6 +981,12 @@ ________________________________________Common Base 5 (Do Not Use): &common-uix-
       }
       :host(.type-media-control.tile) .media-info {
         padding-bottom: 4px;
+        line-height: var(--ha-line-height-condensed);
+      }
+      /* Song title sits right on top of the artist. */
+      :host(.type-media-control.tile) hui-marquee {
+        margin: 0 !important;
+        line-height: 1.15 !important;
       }
       :host(.type-media-control.tile) .controls {
         margin-left: 0 !important;
@@ -1100,26 +1134,29 @@ ________________________________________Common Base 5 (Do Not Use): &common-uix-
       :host(.type-weather-forecast.tile.wide) .content {
         grid-template-columns: 1fr auto;
         grid-template-rows: auto auto auto 1fr auto;
-        grid-template-areas: "temp temp" "state state" "attr attr" ". ." "name icon";
+        grid-template-areas: "temp icon" "state icon" "attr icon" ". ." "name name";
         align-items: end;
       }
+      /* A large condition icon top-right, beside the temperature. */
       :host(.type-weather-forecast.tile.wide) .icon-image {
-        padding: 4px 8px 4px 4px;
-        width: 28px;
-        height: 28px;
+        align-self: start;
+        padding: 12px 12px 0 0;
+        width: 96px;
+        height: 96px;
       }
       :host(.type-weather-forecast.tile.wide) .icon-image > * {
         flex: none;
-        width: 28px !important;
-        height: 28px !important;
-        --mdc-icon-size: 28px;
+        width: 96px !important;
+        height: 96px !important;
+        --mdc-icon-size: 96px;
       }
+      /* Same big number as the Thermostat dial (HA sets it at 57px). */
       :host(.type-weather-forecast.tile.wide) .temp-attribute .temp {
         padding: 4px 12px 0 !important;
         text-align: left;
-        font-size: var(--h3-font-size);
-        font-weight: var(--h3-font-weight);
-        line-height: var(--h3-line-height, 1.2);
+        font-size: 57px;
+        font-weight: var(--h1-font-weight);
+        line-height: 1.12;
       }
       :host(.type-weather-forecast.tile.wide) .name-state .state,
       :host(.type-weather-forecast.tile.wide) .attribute {
@@ -1433,7 +1470,7 @@ ________________________________________Common Base 5 (Do Not Use): &common-uix-
     # brightness(0.68) repeats Web Awesome's scrim, since filters replace.
     "$ ha-dialog $ wa-dialog $": |
       .dialog {
-        background-color: rgba(var(--rgb-mdc-theme-surface), .5) !important;
+        background-color: rgba(var(--rgb-mdc-theme-surface), .85) !important;
         border-radius: var(--ha-dialog-border-radius) !important;
         box-shadow:
           0 0px 16px 4px rgba(var(--dialog-box-shadow), .15),
@@ -1443,10 +1480,18 @@ ________________________________________Common Base 5 (Do Not Use): &common-uix-
         backdrop-filter: blur(16px) brightness(0.68) !important;
         -webkit-backdrop-filter: blur(16px) brightness(0.68) !important;
       }
+      /* Solid where blur is missing or the user asks for less transparency. */
+      @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+        .dialog { background-color: rgb(var(--rgb-mdc-theme-surface)) !important; }
+      }
+      @media (prefers-reduced-transparency: reduce) {
+        .dialog { background-color: rgb(var(--rgb-mdc-theme-surface)) !important; }
+      }
 
     ha-more-info-info$state-card-content$state-card-display$: |
+      /* Lines the number up with the time-ago line under it. */
       .state {
-        margin-left: 46px !important;
+        margin-left: 38px !important;
         font-size: var(--h1-font-size);
         font-weight: var(--h1-font-weight);
         text-align: left !important;
@@ -1477,49 +1522,59 @@ ________________________________________Common Base 5 (Do Not Use): &common-uix-
         margin: 0 0 0 8px !important;
       }
 
-    ha-more-info-info$more-info-content$more-info-default$ha-attributes$: |
-      .data-entry { flex-direction: column !important; }
-      .key {
+    # Attributes live in the Details view, as rows that expose parts.
+    ha-more-info-details$: |
+      ha-grouped-list::part(header) {
+        font-size: var(--h6-font-size);
+        font-weight: var(--h6-font-weight);
+        text-transform: uppercase;
+        margin-inline-start: 0;
+      }
+      ha-list-item-value::part(base) {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+      }
+      ha-list-item-value::part(label) {
         font-size: var(--h6-font-size);
         text-transform: uppercase;
         line-height: 1.1;
       }
-      .data-entry .value {
-        text-align: left !important;
-        font-size: var(--h2-font-size);
-        font-weight: var(--h2-font-weight);
+      ha-list-item-value::part(value) {
+        max-width: none;
+        text-align: left;
+        font-size: var(--h4-font-size);
+        font-weight: var(--h4-font-weight);
         line-height: 1.1;
-        margin-bottom: 16px;
-        max-width: none !important;
-      }
-      .data-entry:last-child .value {
-        margin-bottom: 0;
       }
 
-    ha-more-info-info$ha-more-info-history$statistics-chart$ha-chart-base$: *metro-chart-legend
-
-    ha-more-info-info$ha-more-info-state-header$: |
-      .state {
-        font-size: var(--h1-font-size) !important;
-        font-weight: var(--h1-font-weight) !important;
-        text-align: left !important;
-        line-height: 1.1 !important;
-      }
-      .last-changed {
-        font-size: var(--h6-font-size) !important;
-        font-weight: var(--h6-font-weight) !important;
+    # Same legend style as the card charts (anchors do not cross UIX blocks).
+    ha-more-info-info$ha-more-info-history$statistics-chart$ha-chart-base$: |
+      .chart-legend {
+        font-size: var(--h6-font-size);
+        font-weight: var(--h6-font-weight);
         text-transform: uppercase;
-        text-align: left !important;
       }
-      .time-row {
+      .chart-legend ul {
         justify-content: flex-start !important;
       }
+      .chart-legend .label {
+        text-transform: inherit;
+      }
+      /* Square swatches, filled when shown and outlined when hidden. */
+      .chart-legend .legend-toggle ha-svg-icon {
+        --mdc-icon-size: 10px !important;
+        --icon-primary-color: transparent;
+        background: currentColor;
+      }
+      .chart-legend li.hidden .legend-toggle ha-svg-icon {
+        background: none;
+        box-shadow: inset 0 0 0 2px currentColor;
+      }
 
-  # TODO: Style the controls in the light, switch, climate, cover and media
-  # player dialogs. Only their header is styled.
-  #
-  # FIXME: The ha-attributes path is a guess. Check it on an entity that has
-  # attributes.
+  # Only sensor-style dialogs (state-card-display) get the big left-aligned
+  # state. Light, switch, climate, cover and other control dialogs keep HA's
+  # centred layout on purpose.
 
 
   # ---------------------------------------------------------------------------
@@ -1560,6 +1615,11 @@ ________________________________________Common Base 5 (Do Not Use): &common-uix-
     .card.fit-rows:has(> hui-card > .tile) {
       height: auto;
       aspect-ratio: calc(var(--column-size, 1) / 3) / var(--row-size, 1);
+    }
+    /* HA holds a Button card with an icon and name at 2 rows or more.
+       At 3 columns a button tile is one row, so it stays square. */
+    .card[style*="--column-size:3;"]:has(> hui-card > hui-button-card.tile) {
+      --row-size: 1 !important;
     }
 
   # ---------------------------------------------------------------------------
@@ -1614,6 +1674,8 @@ Metro Red: &metro-red
   ha-color-primary-30: "#76001d"
   ha-color-primary-40: "#9c0036"
   ha-color-primary-50: "#c30052"
+  # First history and statistics line. Charts read a literal colour, not var().
+  graph-color-1: "#c30052"
   ha-color-primary-60: "#dd5074"
   ha-color-primary-70: "#f47f98"
   ha-color-primary-80: "#ffacbd"
@@ -1666,6 +1728,8 @@ Metro Blue: &metro-blue
   ha-color-primary-30: "#003388"
   ha-color-primary-40: "#0055af"
   ha-color-primary-50: "#0078d7"
+  # First history and statistics line. Charts read a literal colour, not var().
+  graph-color-1: "#0078d7"
   ha-color-primary-60: "#4a97e9"
   ha-color-primary-70: "#78b6fa"
   ha-color-primary-80: "#a5d4ff"
@@ -1718,6 +1782,8 @@ Metro Green: &metro-green
   ha-color-primary-30: "#006d0f"
   ha-color-primary-40: "#009b3e"
   ha-color-primary-50: "#00cb6a"
+  # First history and statistics line. Charts read a literal colour, not var().
+  graph-color-1: "#00cb6a"
   ha-color-primary-60: "#5bda87"
   ha-color-primary-70: "#87e8a4"
   ha-color-primary-80: "#aef6c1"
@@ -1770,6 +1836,8 @@ Metro Orange: &metro-orange
   ha-color-primary-30: "#962f00"
   ha-color-primary-40: "#ca5d00"
   ha-color-primary-50: "#ff8c00"
+  # First history and statistics line. Charts read a literal colour, not var().
+  graph-color-1: "#ff8c00"
   ha-color-primary-60: "#ffa552"
   ha-color-primary-70: "#ffbd7d"
   ha-color-primary-80: "#ffd4a4"
@@ -1822,6 +1890,8 @@ Metro Purple: &metro-purple
   ha-color-primary-30: "#3c0089"
   ha-color-primary-40: "#5200aa"
   ha-color-primary-50: "#6a00cb"
+  # First history and statistics line. Charts read a literal colour, not var().
+  graph-color-1: "#6a00cb"
   ha-color-primary-60: "#8852e3"
   ha-color-primary-70: "#a883f9"
   ha-color-primary-80: "#cbb1ff"
@@ -1878,6 +1948,8 @@ Metro Slate: &metro-slate
   ha-color-primary-30: "#202935"
   ha-color-primary-40: "#37414e"
   ha-color-primary-50: "#4f5a68"
+  # First history and statistics line. Charts read a literal colour, not var().
+  graph-color-1: "#4f5a68"
   ha-color-primary-60: "#727c89"
   ha-color-primary-70: "#97a0ab"
   ha-color-primary-80: "#bec5ce"
