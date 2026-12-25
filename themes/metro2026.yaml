@@ -1,0 +1,1762 @@
+# =============================================================================
+# METROLOGY THEMES FOR HOME ASSISTANT (2026 EDITION)
+# =============================================================================
+# Metro and Fluent theme families for HA 2026.x, rebuilt for the frontend's
+# Web Awesome design-token system.
+#
+# Created by Madelena Mak 2022-2026 https://mmak.es
+# https://github.com/Madelena/Metrology-for-Hass
+#
+# Requires UIX (the successor to card-mod) to restyle the built-in cards,
+# dialogs, sidebar and chrome. Every theme below sets uix-theme to its own
+# name, and the styling lives in the UIX OVERRIDES section. Its shadow-DOM
+# paths were read off a live HA 2026.7 frontend, because the 2026.6 chrome
+# rewrite removed app-header, app-toolbar, ha-tabs, state-card-display and
+# paper-icon-item. Without UIX the colours, fonts and layout variables still
+# apply, and the restyled components fall back to stock.
+#
+# Not yet verified on a live view (search for TODO and FIXME): the gauge,
+# area, picture-entity, glance and weather-forecast card rules, the controls
+# in the rewritten light, switch, climate, cover and media player dialogs,
+# and the ha-attributes path in more-info.
+#
+# Sibling file: themes/metro.yaml is the previous edition, styled with
+# card-mod. Both files can be installed at once: every theme name here ends
+# in "2026", so they coexist in the picker.
+#
+# What changed versus metro.yaml, and why:
+#  1. Each colour family now ships a --ha-color-primary-05..95 ramp. The
+#     frontend derives --primary-color FROM --ha-color-primary-40, and every
+#     Web Awesome component reads the ramp through --wa-color-brand-*. Setting
+#     only --primary-color repaints the legacy half of the UI and leaves the
+#     migrated half HA blue.
+#  2. --ha-font-family-heading is set. It defaults to --ha-font-family-body,
+#     so the Display optical size never reached headings before.
+#  3. Dead variables removed: --paper-font-*, --paper-slider-*, --switch-*,
+#     --paper-toggle-button-*, --mdc-radio-unchecked-color. These have zero
+#     references left in the frontend.
+#
+# To add your own colour, copy the Metro Slate block at the end of this file.
+
+
+############################################
+############################################
+############################################
+
+# BASE THEME
+
+________________________________________Common Base 2026 (Do Not Use): &common-colors
+
+
+  # ===========================================================================
+  # TYPOGRAPHY
+  # ===========================================================================
+  # Segoe UI Variable ships two optical sizes: Text for body copy, Display for
+  # headings. The frontend reads --ha-font-family-body and
+  # --ha-font-family-heading; --ha-font-family-heading falls back to the body
+  # face when unset, which is why headings used to render in Text.
+  #
+  # The --paper-font-* family and most of --mdc-typography-* were dropped in
+  # the Web Awesome migration. The two --mdc-typography-*-font-family keys
+  # below are the survivors, and they now act as an override layer above
+  # --ha-font-family-body rather than as the base.
+
+  font-stack: "Segoe UI Variable Static Text, SegoeUIVariable, Segoe UI, SegoeUI, -apple-system, BlinkMacSystemFont, system-ui, sans-serif"
+  display-font-stack: "Segoe UI Variable Static Display, SegoeUIVariable, Segoe UI, SegoeUI, -apple-system, BlinkMacSystemFont, system-ui, sans-serif"
+
+  ha-font-family-body: var(--font-stack)
+  ha-font-family-heading: var(--display-font-stack)
+  ha-font-family-longform: var(--font-stack)
+
+  mdc-typography-font-family: var(--font-stack)
+  mdc-typography-button-font-family: var(--font-stack)
+
+
+  # ---------------------------------------------------------------------------
+  # TYPE SCALE
+  # ---------------------------------------------------------------------------
+  # The html root is 14px, so 1rem = 14px and this scale is unchanged from
+  # metro.yaml. Roughly 200 references across ui/ read these directly through
+  # card_mod blocks, which UIX still honours, so the names are load-bearing
+  # and must not be renamed.
+
+  # Body at 14px = 10.5pt = 1rem
+  body-font-size: 1rem
+  body-font-weight: normal
+  body-line-height: normal
+  card-title-font-size: 1.5rem
+  card-title-font-weight: 600
+  card-title-line-height: normal
+  title-font-size: 3.5rem
+  title-font-weight: 600
+  title-line-height: 1.1
+  subtitle-font-size: 1rem
+  subtitle-font-weight: 600
+  subtitle-line-height: normal
+  small-font-size: 0.9rem
+
+  h1-font-size: 2.85rem
+  h2-font-size: 2.25rem
+  h3-font-size: 2rem
+  h4-font-size: 1.5rem
+  h5-font-size: 1rem
+  h6-font-size: .7rem
+
+  h1-font-weight: 100
+  h2-font-weight: 100
+  h3-font-weight: 100
+  h4-font-weight: 500
+  h5-font-weight: 500
+  h6-font-weight: 400
+
+  body-font: "var(--body-font-weight) var(--body-font-size) var(--font-stack)"
+  card-title-font: "var(--card-title-font-weight) var(--card-title-font-size) var(--display-font-stack)"
+  h1-font: "var(--h1-font-weight) var(--h1-font-size) var(--display-font-stack)"
+  h2-font: "var(--h2-font-weight) var(--h2-font-size) var(--display-font-stack)"
+  h3-font: "var(--h3-font-weight) var(--h3-font-size) var(--display-font-stack)"
+  h4-font: "var(--h4-font-weight) var(--h4-font-size) var(--display-font-stack)"
+  h5-font: "var(--h5-font-weight) var(--h5-font-size) var(--font-stack)"
+  h6-font: "var(--h6-font-weight) var(--h6-font-size) var(--font-stack)"
+
+  # Still honoured by ha-card, which otherwise falls back to --ha-font-size-2xl.
+  ha-card-header-font-size: var(--card-title-font-size)
+
+  material-small-font-size: 0.875rem
+  material-caption-font-size: 0.7rem
+  material-button-font-size: 1rem
+
+  # Disabled this because without button borders, the buttons have bad affordance.
+  # mdc-typography-button-font-size: var(--body-font-size)
+  # mdc-typography-button-line-height: var(--body-line-height)
+  # mdc-typography-button-font-weight: var(--body-font-weight)
+  # mdc-typography-button-letter-spacing: 0
+  # mdc-typography-button-text-decoration: none
+  # mdc-typography-button-text-transform: none
+
+
+  # ===========================================================================
+  # TEXT COLOURS
+  # ===========================================================================
+  # --ha-color-text-* are the tokens Web Awesome reads. --wa-color-text-quiet
+  # resolves to --ha-color-text-secondary rather than --secondary-text-color,
+  # so the pair must be kept in step or quiet text drifts off-palette. Actual
+  # values are set per mode further down.
+
+  text-primary-color: var(--primary-text-color)
+  accent-text-color: "rgb(255,255,255)"
+  text-accent-color: var(--accent-text-color)
+
+
+  # ===========================================================================
+  # MAIN INTERFACE COLOURS
+  # ===========================================================================
+
+  divider-color: transparent
+  disabled-color: "rgba(255,255,255,.55)"
+  rgb-disabled-color: "128,128,128"
+  error-color: "#FF4400"
+  rgb-error-color: "255,64,0"
+  warning-color: "#ffa600"
+  rgb-warning-color: "255,166,0"
+  success-color: "#008a17"
+  rgb-success-color: "0,138,23"
+  info-color: "#039be5"
+  rgb-info-color: "3,155,229"
+
+  lovelace-background: var(--primary-background-color)
+  ha-card-background: var(--card-background-color)
+
+  app-header-background-color: "rgba(var(--rgb-primary-background-color),1)"
+  app-header-text-color: var(--primary-text-color)
+  app-header-selection-bar-color: var(--primary-color)
+  app-header-edit-background-color: rgb(var(--rgb-primary-color-darker))
+  app-header-edit-text-color: var(--accent-text-color)
+  app-header-border-bottom: none
+
+  # Material and Paper
+  light-theme-disabled-color: var(--disabled-color)
+  dark-theme-disabled-color: var(--disabled-color)
+
+  material-disabled-color: var(--disabled-color)
+  material-divider-color: var(--divider-color)
+
+  light-theme-base-color: var(--primary-color)
+  dark-theme-base-color: var(--primary-color)
+
+  dark-primary-color: var(--primary-color)
+  light-primary-color: var(--primary-color)
+
+  mdc-theme-primary: var(--accent-color)
+  mdc-theme-on-primary: var(--accent-text-color)
+
+  # Brand the focus ring, which Web Awesome pulls from --ha-color-focus and
+  # which otherwise stays a neutral grey on every migrated control.
+  ha-color-focus: var(--accent-color)
+
+  # Borders
+  ha-card-border-width: 0px
+  ha-card-border-color: transparent
+  popup-border-radius: var(--ha-dialog-border-radius)
+
+
+  # ===========================================================================
+  # LAYOUT
+  # ===========================================================================
+
+  masonry-view-card-margin: "1px"
+  # masonry-view-card-margin: "2px 1px" # Temporary fix until layout-card updated
+  grid-card-gap: "2px"
+  stack-card-margin: "1px"
+  horizontal-stack-card-margin: "1px"
+
+  mush-spacing: 16px
+  mush-icon-border-radius: 32px
+
+  mdc-icon-size: 24px
+  header-height: 56px
+
+  expansion-panel-summary-padding: 0
+  expansion-panel-content-padding: 0
+
+  mush-badge-size: 16px
+  mush-badge-icon-size: 10px
+  mush-button-size: 32px
+  mush-button-icon-size: 20px
+  mush-shape-size: 48px
+  mush-shape-avatar-size: 48px
+  mush-shape-icon-size: 20px
+  #mush-shape-animation:
+  mush-slider-height: 16px
+
+  mush-title-font-size: var(--title-font-size)
+  mush-title-font-weight: 600
+  mush-title-padding: 24px 16px 16px
+  mush-subtitle-font-size: var(--subtitle-font-size)
+  mush-subtitle-font-weight: 600
+  mush-card-primary-font-size: var(--body-font-size)
+  mush-card-secondary-font-size: var(--small-font-size)
+  mush-card-primary-font-weight: 600
+  mush-card-secondary-font-weight: normal
+  mush-chip-font-size: var(--body-font-size)
+  mush-chip-font-weight: normal
+
+
+  # ===========================================================================
+  # COLOUR RESET
+  # ===========================================================================
+  # Map all the colours to the defaults above.
+
+  # Icons
+  state-icon-color: var(--primary-text-color)
+  state-icon-active-color: var(--primary-color)
+  state-icon-unavailable-color: var(--disabled-color)
+
+  # Sidebar Menu
+  sidebar-text-color: var(--primary-text-color)
+  sidebar-selected-background-color: var(--primary-background-color)
+  sidebar-selected-icon-color: var(--primary-color)
+  sidebar-selected-text-color: var(--sidebar-selected-icon-color))
+
+  # Labels
+  label-badge-background-color: var(--primary-background-color)
+  label-badge-text-color: var(--primary-text-color)
+  label-badge-red: "#BE3A3E"
+  label-badge-green: "#5CB861"
+  label-badge-blue: "#44A4CD"
+  label-badge-yellow: "#D5AE43"
+  label-badge-gray: "#5F6267"
+
+  # Cards
+  paper-dialog-background-color: var(--card-background-color)
+  paper-listbox-background-color: var(--card-background-color)
+  paper-card-background-color: var(--card-background-color)
+
+
+  # ---------------------------------------------------------------------------
+  # SWITCHES, CHECKBOXES AND RADIOS
+  # ---------------------------------------------------------------------------
+  # ha-switch and ha-checkbox moved to Web Awesome in 2026.5 and ha-radio in
+  # 2026.6, dropping every --switch-*, --paper-toggle-button-* and
+  # --mdc-radio-* token metro.yaml used to set.
+  #
+  # The track semantics changed with the rewrite: MDC drew a thin translucent
+  # bar behind the thumb, whereas Web Awesome fills the whole pill. The old
+  # theme painted the checked track with --primary-text-color, which reads as
+  # a near-white pill under the new model, so the mapping below inverts to the
+  # conventional colour-on-track and light-thumb arrangement instead of
+  # translating the old keys literally.
+  #
+  # No --ha-switch-border-radius token exists, so switches stay pill-shaped
+  # even in the Metro variants. Squaring them off needs a UIX block.
+
+  ha-switch-checked-background-color: var(--primary-color)
+  ha-switch-checked-background-color-hover: rgb(var(--rgb-primary-color-lighter))
+  ha-switch-checked-thumb-background-color: var(--accent-text-color)
+  ha-switch-checked-border-color: var(--primary-color)
+  ha-switch-checked-thumb-border-color: transparent
+
+  ha-switch-background-color: var(--secondary-background-color)
+  ha-switch-background-color-hover: rgb(var(--rgb-primary-color-darker))
+  ha-switch-thumb-background-color: var(--primary-text-color)
+  ha-switch-border-color: transparent
+  ha-switch-thumb-border-color: transparent
+
+  # Metro is a flat design language, so drop the default drop shadow.
+  ha-switch-thumb-box-shadow: none
+
+  ha-checkbox-checked-background-color: var(--primary-color)
+  ha-checkbox-checked-background-color-hover: rgb(var(--rgb-primary-color-lighter))
+  ha-checkbox-checked-icon-color: var(--accent-text-color)
+  ha-checkbox-background-color: var(--secondary-background-color)
+  ha-checkbox-border-color: var(--secondary-text-color)
+  ha-checkbox-border-color-hover: var(--primary-color)
+
+  ha-radio-option-active-color: var(--primary-color)
+  ha-radio-option-checked-background-color: var(--primary-color)
+  ha-radio-option-checked-icon-color: var(--accent-text-color)
+  ha-radio-option-border-color: var(--secondary-text-color)
+  ha-radio-option-border-color-hover: var(--primary-color)
+  ha-radio-option-background-color: var(--secondary-background-color)
+
+
+  # Color Picker
+  ha-color-picker-wheel-borderwidth: 4
+  ha-color-picker-wheel-bordercolor: var(--primary-text-color)
+  ha-color-picker-wheel-shadow: none
+  ha-color-picker-marker-borderwidth: 4
+  ha-color-picker-marker-bordercolor: var(--accent-text-color)
+
+  # Table
+  table-row-background-color: var(--primary-background-color)
+  table-row-alternative-background-color: var(--secondary-background-color)
+  data-table-background-color: var(--primary-background-color)
+
+  # Dropdowns
+  material-background-color: var(--secondary-background-color)
+  material-secondary-background-color: var(--primary-background-color)
+  mdc-text-field-idle-line-color: var(--secondary-text-color)
+
+  # HACS
+  hacs-chip-background-color: var(--primary-color)
+
+  # Code
+  markdown-code-background-color: var(--primary-background-color)
+
+  # Checkboxes
+  mdc-select-fill-color: var(--primary-background-color)
+  mdc-select-ink-color: var(--primary-text-color)
+  mdc-select-label-ink-color: var(--secondary-text-color)
+  mdc-select-idle-line-color: var(--primary-text-color)
+  mdc-select-dropdown-icon-color: var(--secondary-text-color)
+  mdc-select-hover-line-color: var(--primary-color)
+
+  # Input
+  input-fill-color: var(--primary-background-color)
+  input-disabled-fill-color: var(--disabled-color)
+  input-dropdown-icon-color: var(--secondary-text-color)
+
+  input-ink-color: var(--primary-text-color)
+  input-label-ink-color: var(--secondary-text-color)
+  input-disabled-ink-color: var(--disabled-text-color)
+
+  input-idle-line-color: var(--primary-text-color)
+  input-hover-line-color: var(--primary-color)
+  input-disabled-line-color: var(--disabled-text-color)
+
+  input-outlined-idle-border-color: none
+  input-outlined-hover-border-color: none
+  input-outlined-disabled-border-color: var(--disabled-text-color)
+
+  code-editor-background-color: var(--primary-background-color)
+  mdc-text-field-fill-color: var(--primary-background-color)
+
+  # Buttons
+  btn-bg-color-off: var(--primary-background-color)
+  mdc-button-disabled-fill-color: var(--disabled-color)
+  mdc-button-disabled-ink-color: var(--disabled-text-color)
+  # mdc-button-raised-box-shadow:
+
+  # Home Assistant override
+  ha-card-box-shadow: "none"
+
+  # Mushroom
+  mush-rgb-pink: var(--rgb-primary-color)
+  mush-rgb-state-entity: var(--rgb-pink)
+
+  # Swiper
+  swiper-theme-color: var(--primary-color)
+
+  # Video
+  video-max-height: none
+
+
+  # ===========================================================================
+  # ENTITY STATE COLOURS
+  # ===========================================================================
+
+  rgb-state-default-color: var(--rgb-accent-color)
+  rgb-state-active-color: var(--rgb-accent-color)
+  rgb-state-inactive-color: var(--rgb-secondary-background-color)
+  state-active-color: var(--accent-color)
+  state-inactive-color: var(--secondary-background-color)
+  rgb-state-unavailable-color: var(--rgb-disabled-text-color)
+  rgb-state-alarm-armed-color: var(--rgb-success-color)
+  rgb-state-alarm-arming-color: var(--rgb-warning-color)
+  rgb-state-alarm-disarmed-color: var(--rgb-secondary-background-color)
+  rgb-state-alarm-pending-color: var(--rgb-warning-color)
+  rgb-state-alarm-triggered-color: var(--rgb-error-color)
+  rgb-state-alert-color: var(--rgb-error-color)
+  rgb-state-automation-color: var(--rgb-primary-color)
+  rgb-state-binary-sensor-alerting-color: var(--rgb-error-color)
+  rgb-state-binary-sensor-color: var(--rgb-primary-color)
+  rgb-state-calendar-color: var(--rgb-primary-color)
+  rgb-state-camera-color: var(--rgb-primary-color)
+  rgb-state-climate-auto-color: var(--rgb-success-color)
+  rgb-state-climate-cool-color: var(--rgb-blue-color)
+  rgb-state-climate-dry-color: var(--rgb-warning-color)
+  rgb-state-climate-fan-only-color: var(--rgb-cyan-color)
+  rgb-state-climate-heat-color: var(--rgb-deep-orange-color)
+  rgb-state-climate-heat-cool-color: var(--rgb-primary-color)
+  rgb-state-climate-idle-color: var(--rgb-secondary-background-color)
+  rgb-state-cover-color: var(--rgb-purple-color)
+  rgb-state-fan-color: var(--rgb-cyan-color)
+  rgb-state-group-color: var(--rgb-primary-color)
+  rgb-state-humidifier-color: var(--rgb-blue-color)
+  rgb-state-input-boolean-color: var(--rgb-primary-color)
+  rgb-state-light-color: var(--rgb-primary-color)
+  state-light-active-color: var(--primary-color)
+  state-light-inactive-color: var(--secondary-background-color)
+  rgb-state-lock-jammed-color: var(--rgb-error-color)
+  rgb-state-lock-locked-color: var(--rgb-success-color)
+  rgb-state-lock-pending-color: var(--rgb-warning-color)
+  rgb-state-lock-unlocked-color: var(--rgb-error-color)
+  rgb-state-media-player-color: var(--rgb-primary-color)
+  rgb-state-person-home-color: var(--rgb-success-color)
+  rgb-state-person-not-home-color: var(--rgb-secondary-background-color)
+  rgb-state-person-zone-color: var(--rgb-warning-color)
+  rgb-state-remote-color: var(--rgb-primary-color)
+  rgb-state-script-color: var(--rgb-primary-color)
+  rgb-state-sensor-battery-high-color: var(--rgb-success-color)
+  rgb-state-sensor-battery-low-color: var(--rgb-error-color)
+  rgb-state-sensor-battery-medium-color: var(--rgb-warning-color)
+  rgb-state-siren-color: var(--rgb-error-color)
+  rgb-state-sun-day-color: var(--rgb-primary-color)
+  rgb-state-sun-night-color: var(--rgb-secondary-background-color)
+  rgb-state-switch-color: var(--rgb-primary-color)
+  state-switch-active-color: var(--primary-color)
+  state-switch-inactive-color: var(--secondary-background-color)
+  rgb-state-timer-color: var(--rgb-primary-color)
+  rgb-state-update-color: var(--rgb-success-color)
+  rgb-state-update-installing-color: var(--rgb-warning-color)
+  rgb-state-vacuum-color: var(--rgb-primary-color)
+
+
+
+________________________________________Common Base 2026 2 (Do Not Use):
+
+  modes:
+    dark: &common-dark
+      <<: *common-colors
+
+      # Background Colors
+      mdc-ripple-color: "#AAAAAA"
+      rgb-mdc-ripple-color: "170,170,170"
+
+      # Text Colors
+      primary-text-color: "rgb(255,255,255)"
+      rgb-primary-text-color: "255,255,255"
+      secondary-text-color: "rgba(255,255,255,.75)"
+      rgb-secondary-text-color: "192,192,192"
+      disabled-text-color: "rgba(255,255,255,.55)"
+      rgb-disabled-text-color: "140,140,140"
+
+      # Web Awesome reads these rather than the legacy pair above.
+      ha-color-text-primary: "rgb(255,255,255)"
+      ha-color-text-secondary: "rgba(255,255,255,.75)"
+      ha-color-text-disabled: "rgba(255,255,255,.55)"
+
+      # Other Mode Specific Variables
+      mdc-dialog-scrim-color: "rgba(var(--rgb-primary-background-color), 0.5)"
+      dialog-backdrop-filter: blur(16px)
+      dialog-box-shadow: var(--rgb-accent-color)
+      slider-thumb-color: var(--ha-card-background)
+
+      sidebar-icon-color: var(--secondary-text-color)
+      sidebar-background-color: var(--secondary-background-color)
+
+      # Custom
+      dark-mode-filter: "invert(1) hue-rotate(.5turn)"
+
+    light: &common-light
+      <<: *common-colors
+
+      # Background Colors
+      mdc-ripple-color: "#222222"
+      rgb-mdc-ripple-color: "32,32,32"
+
+      # Text Colors
+      primary-text-color: "rgba(0,0,0,.95)"
+      rgb-primary-text-color: "0,0,0"
+      secondary-text-color: "rgba(0,0,0,.66)"
+      rgb-secondary-text-color: "84,84,84"
+      disabled-text-color: "rgba(0,0,0,.6)"
+      rgb-disabled-text-color: "152,152,152"
+
+      # Web Awesome reads these rather than the legacy pair above.
+      ha-color-text-primary: "rgba(0,0,0,.95)"
+      ha-color-text-secondary: "rgba(0,0,0,.66)"
+      ha-color-text-disabled: "rgba(0,0,0,.6)"
+
+      # Other Mode Specific Variables
+      mdc-dialog-scrim-color: rgba(var(--rgb-primary-background-color),.67)
+      dialog-backdrop-filter: blur(16px)
+      dialog-box-shadow: var(--rgb-primary-text-color)
+      slider-thumb-color: var(--ha-card-background)
+
+      sidebar-icon-color: rgba(0,0,0,.5)
+      sidebar-background-color: var(--primary-background-color)
+
+      # Custom
+      dark-mode-filter: "invert(0)"
+
+
+
+############################################
+############################################
+############################################
+
+# Base Metro Theme
+
+________________________________________Common Base 2026 3 (Do Not Use):
+
+  modes:
+    dark: &metro-common-dark
+      <<: *common-dark
+      primary-background-color: "rgb(0,0,0)"
+      rgb-primary-background-color: "0,0,0"
+      secondary-background-color: "rgb(24,24,24)"
+      rgb-secondary-background-color: "24,24,24"
+      card-background-color: "rgb(19,19,19)"
+      rgb-card-background-color: "19,19,19"
+
+      ha-card-border-radius: 0
+      ha-config-card-border-radius: 0
+      ha-dialog-border-radius: 0
+      vertical-stack-card-margin: "1px 0px 1px 0px"
+      mush-control-border-radius: 0px
+      mdc-shape-small: 0
+
+      # Web Awesome sizes its panels from --ha-border-radius-3xl, so the whole
+      # scale has to go square or migrated surfaces round off at 24px while
+      # every ha-card around them stays sharp. Circle is left alone because
+      # avatars and status dots depend on it.
+      ha-border-radius-sm: 0
+      ha-border-radius-md: 0
+      ha-border-radius-lg: 0
+      ha-border-radius-xl: 0
+      ha-border-radius-2xl: 0
+      ha-border-radius-3xl: 0
+      ha-border-radius-4xl: 0
+      ha-border-radius-5xl: 0
+      ha-border-radius-6xl: 0
+      ha-border-radius-pill: 0
+
+      mdc-button-raised-box-shadow: none
+      mdc-button-raised-box-shadow-hover: none
+
+      mdc-theme-surface: "rgb(24,24,24)"
+      rgb-mdc-theme-surface: "24,24,24"
+
+    light: &metro-common-light
+      <<: *common-light
+      primary-background-color: "rgb(255,255,255)"
+      rgb-primary-background-color: "255,255,255"
+      secondary-background-color: "rgb(232,232,232)"
+      rgb-secondary-background-color: "232,232,232"
+      card-background-color: "rgba(247,247,247)"
+      rgb-card-background-color: "247,247,247"
+
+      ha-card-border-radius: 0
+      ha-config-card-border-radius: 0
+      ha-dialog-border-radius: 0
+      vertical-stack-card-margin: "1px 0px 1px 0px"
+      mush-control-border-radius: 0px
+      mdc-shape-small: 0
+
+      ha-border-radius-sm: 0
+      ha-border-radius-md: 0
+      ha-border-radius-lg: 0
+      ha-border-radius-xl: 0
+      ha-border-radius-2xl: 0
+      ha-border-radius-3xl: 0
+      ha-border-radius-4xl: 0
+      ha-border-radius-5xl: 0
+      ha-border-radius-6xl: 0
+      ha-border-radius-pill: 0
+
+      mdc-button-raised-box-shadow: none
+      mdc-button-raised-box-shadow-hover: none
+
+      mdc-theme-surface: var(--primary-background-color)
+      rgb-mdc-theme-surface: var(--rgb-primary-background-color)
+
+
+
+# Base Fluent Theme
+
+________________________________________Common Base 2026 4 (Do Not Use):
+
+  modes:
+    dark: &fluent-common-dark
+      <<: *common-dark
+      ha-card-border-radius: "4px"
+      ha-config-card-border-radius: "4px"
+      ha-dialog-border-radius: "8px"
+      vertical-stack-card-margin: "1px 0px 1px 0px"
+      mush-control-border-radius: 4px
+      mdc-shape-small: 4px
+
+      # Fluent's corner rounding tops out around 8px, well below the 24px to
+      # 36px the stock scale climbs to.
+      ha-border-radius-sm: "4px"
+      ha-border-radius-md: "4px"
+      ha-border-radius-lg: "6px"
+      ha-border-radius-xl: "8px"
+      ha-border-radius-2xl: "8px"
+      ha-border-radius-3xl: "8px"
+      ha-border-radius-4xl: "8px"
+      ha-border-radius-5xl: "8px"
+      ha-border-radius-6xl: "8px"
+
+      mdc-theme-surface: var(--primary-background-color)
+      rgb-mdc-theme-surface: var(--rgb-primary-background-color)
+
+    light: &fluent-common-light
+      <<: *common-light
+      primary-background-color: "rgb(255,255,255)"
+      rgb-primary-background-color: "255,255,255"
+
+      ha-card-border-radius: "4px"
+      ha-config-card-border-radius: "4px"
+      ha-dialog-border-radius: "8px"
+      vertical-stack-card-margin: "1px 0px 1px 0px"
+      mush-control-border-radius: 4px
+      mdc-shape-small: 4px
+
+      ha-border-radius-sm: "4px"
+      ha-border-radius-md: "4px"
+      ha-border-radius-lg: "6px"
+      ha-border-radius-xl: "8px"
+      ha-border-radius-2xl: "8px"
+      ha-border-radius-3xl: "8px"
+      ha-border-radius-4xl: "8px"
+      ha-border-radius-5xl: "8px"
+      ha-border-radius-6xl: "8px"
+
+      mdc-theme-surface: var(--card-background-color)
+      rgb-mdc-theme-surface: var(--rgb-card-background-color)
+
+
+
+############################################
+############################################
+############################################
+
+# UIX OVERRIDES
+
+# Restyles the built-in cards, dialogs and chrome toward the Metrology
+# designs, since the stock components will not change to suit them.
+#
+# UIX looks up themes[<uix-theme>] and reads, in order, "uix-<type>-yaml",
+# "card-mod-<type>-yaml", "uix-<type>", "card-mod-<type>". First match wins
+# outright, so a type must never carry both spellings: the uix-* key shadows
+# the card-mod-* one rather than merging with it. The -yaml forms take a
+# nested path -> CSS mapping, the bare forms one CSS string applied at ".".
+#
+# Types used below: card, row, glance, more-info, root, sidebar. UIX also
+# patches types card-mod never had, among them section, grid-section,
+# section-background, picture-element, footer and card-feature.
+#
+# Paths are shadow-DOM chains where "$" descends into a shadow root and "."
+# means the host element itself. Every chain below was read off a live 2026.7
+# DOM rather than carried over on faith, because the 2026.6 chrome rewrite
+# renamed or re-nested most of them.
+
+________________________________________Common Base 2026 5 (Do Not Use): &common-uix-mods
+
+
+  # ---------------------------------------------------------------------------
+  # ENTITY ROWS
+  # ---------------------------------------------------------------------------
+  # Unchanged from metro.yaml. hui-generic-entity-row and its .info, .secondary
+  # and .state children all survived the migration intact, and this block backs
+  # 84 entities cards plus 80 custom rows across ui/.
+
+  uix-row-yaml: |
+    .: |
+      hui-generic-entity-row {
+        padding-top: 4px;
+        padding-bottom: 4px;
+      }
+      .info,
+      .info > * {
+        white-space: normal !important;
+      }
+      .secondary {
+        font-size: var(--small-font-size);
+        line-height: 1.4;
+      }
+      .state,
+      .entity div {
+        font-size: var(--h5-font-size);
+        font-weight: 400;
+      }
+    hui-generic-entity-row$: |
+      .info,
+      .info > * {
+        white-space: normal !important;
+      }
+      .secondary {
+        font-size: var(--small-font-size);
+        line-height: 1.4;
+      }
+      .state,
+      .entity div {
+        font-size: var(--h5-font-size);
+        font-weight: 400;
+      }
+
+
+  # ---------------------------------------------------------------------------
+  # CARDS
+  # ---------------------------------------------------------------------------
+  # Ported from metro.yaml unchanged. ha-card still carries its type-* class,
+  # confirmed live, so every .type-* rule here still selects.
+  #
+  # TODO: the .type-gauge, .type-area, .type-picture-entity, .type-glance and
+  # .type-weather-forecast rules were not observed on a live view during the
+  # audit, only reasoned about. Verify them on Environment and Machines.
+
+  uix-card-yaml: |
+    .: |
+      ha-card {
+        --mdc-icon-size: 20px
+      }
+      ha-card .value {
+        font-size: var(--h1-font-size);
+        font-weight: var(--h1-font-weight);
+        margin-right: 0;
+      }
+      ha-card .name {
+        font-size: var(--body-font-size);
+        line-height: var(--body-line-height);
+        font-weight: var(--body-font-weight);
+        color: var(--primary-text-color);
+      }
+      ha-card.tile .name {
+        white-space: normal;
+      }
+      ha-card .info {
+        line-height: 32px;
+        padding-top: 8px;
+      }
+      ha-card .header {
+        padding-top: 16px !important;
+      }
+      .icon {
+        line-height: 16px !important;
+      }
+      ha-card .measurement {
+        font-size: var(--h6-font-size);
+        font-weight: 700;
+        color: var(--secondary-text-color);
+        text-transform: uppercase;
+      }
+      .card-header,
+      .card-header .name,
+      :host ::slotted(.card-header),
+      ha-card.type-picture-entity .footer.single,
+      ha-card.type-media-control hui-marquee {
+        font-size: var(--card-title-font-size) !important;
+        line-height: var(--card-title-line-height) !important;
+        font-weight: var(--card-title-font-weight) !important;
+        letter-spacing: 0;
+      }
+      .card-header,
+      :host ::slotted(.card-header) {
+        margin-bottom: 8px;
+        padding: 12px 16px;
+      }
+      :host ::slotted(.card-content:not(:first-child)),
+      slot:not(:first-child)::slotted(.card-content) {
+        margin-top: 0;
+      }
+      .entities {
+        align-items: flex-start !important;
+      }
+      ha-card.type-button.tile,
+      ha-card.type-entity.tile,
+      ha-card.type-light.tile,
+      ha-card.type-thermostat.tile,
+      ha-card.type-gauge.tile,
+      :host([narrow]) ha-card.type-weather-forecast.tile {
+        aspect-ratio: 1;
+      }
+      ha-card.type-button.tile.wide,
+      ha-card.type-entity.tile.wide,
+      ha-card.type-light.tile.wide,
+      ha-card.type-thermostat.tile.wide,
+      ha-card.type-gauge.tile.wide,
+      :host([narrow]) ha-card.type-weather-forecast.tile.wide {
+        aspect-ratio: 2;
+      }
+      ha-card.type-button.tile:has(ha-state-icon[data-state="on"]) {
+        background: var(--primary-color);
+      }
+      ha-card.type-button.tile ha-state-icon {
+        width: 33%;
+      }
+      ha-card.type-button.tile ha-state-icon[data-state="on"] {
+        color: var(--primary-text-color) !important;
+      }
+      ha-card.type-button.tile .state {
+        color: var(--secondary-text-color) !important;
+        font-size: var(--body-font-size);
+        position: absolute;
+        bottom: 0;
+        right: 0;
+        text-align: right;
+        padding: 12px;
+        width: 33%;
+      }
+      ha-card.type-button.tile ha-state-icon + span,
+      ha-card.type-light.tile #info,
+      ha-card.type-thermostat.tile #info,
+      ha-card.type-gauge.tile .name {
+        font-size: var(--body-font-size);
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        text-align: left;
+        padding: 12px;
+        width: calc(100% - 24px);
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        overflow: hidden;
+      }
+      ha-card.type-entity.tile {
+        flex-direction: column-reverse;
+        overflow: hidden;
+      }
+      ha-card.type-entity.tile .header {
+        position: absolute;
+        padding: 8px 8px 12px 12px;
+        bottom: 0;
+        width: calc(100% - 20px);
+      }
+      ha-card.type-entity.tile .header .icon {
+        align-self: flex-end;
+      }
+      ha-card.type-entity.tile .info {
+        order: 3;
+        padding: 10px 12px !important;
+        margin-top: 0;
+      }
+      ha-card.type-entity.tile:not(.large) .value {
+        font-size: var(--h2-font-size);
+      }
+      ha-card.type-entity.tile hui-graph-header-footer {
+        border-bottom: 48px solid rgba(var(--rgb-accent-color), .1);
+      }
+      ha-card.type-light.tile .brightness {
+        color: var(--secondary-text-color);
+        font-size: var(--body-font-size);
+        position: absolute;
+        right: 12px;
+      }
+      ha-card.type-light.tile #slider,
+      ha-card.type-thermostat.tile #slider {
+        max-width: inherit !important;
+        min-width: inherit !important;
+      }
+      ha-card.type-thermostat.tile #slider-center {
+        width: 75%;
+        height: 75%;
+        left: 12.5%;
+        top: 12.5%;
+      }
+      ha-card.type-light.tile #slider ha-icon-button {
+        width: 40%;
+      }
+      ha-card.type-gauge.tile ha-gauge {
+        max-width: none;
+        padding-bottom: 50%;
+      }
+      ha-card.type-thermostat.tile #info #modes {
+        text-align: center;
+      }
+      ha-card.type-thermostat.tile #slider-center #temperature text,
+      ha-card.type-gauge.tile .value-text {
+        font-weight: 100;
+      }
+      ha-card.type-area {
+        padding-bottom: 50%;
+      }
+      ha-card.type-area .bottom {
+        position: absolute;
+        padding: 16px 16px 12px 12px !important;
+        flex-direction: column-reverse;
+        align-items: flex-start;
+        width: calc(100% - 28px);
+        height: calc(100% - 28px);
+      }
+      ha-card.type-area .buttons {
+        align-self: self-end;
+      }
+      ha-card.type-area .bottom > div:first-child {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        width: 100%;
+      }
+      ha-card.type-area .bottom .name {
+        align-self: flex-end;
+      }
+      ha-card.type-area .sensors {
+        font-size: var(--body-font-size);
+        display: flex;
+        --mdc-icon-size: 16px;
+        align-items: flex-end;
+        gap: 8px;
+      }
+      ha-card.type-picture-entity .footer {
+        background: linear-gradient(to bottom, rgba(var(--rgb-primary-background-color),.75), transparent);
+        text-align: left;
+        top: 0;
+        bottom: auto;
+        padding: 12px 12px 48px;
+        font-size: var(--body-font-size);
+      }
+      ha-card.type-picture-entity .footer.both {
+        flex-direction: column;
+        justify-content: flex-start;
+      }
+      ha-card.type-picture-entity .footer.both div:nth-child(2) {
+        font-size: var(--h1-font-size);
+        font-weight: var(--h1-font-weight);
+        line-height: 1.4 !important;
+      }
+      ha-card.type-picture-glance .box {
+        padding: 12px;
+        background: linear-gradient(to top, rgba(var(--rgb-primary-background-color),.75), transparent);
+      }
+      ha-card.type-picture-glance .title {
+        font-size: var(--body-font-size);
+        font-weight: var(--body-font-weight);
+        line-height: var(--body-line-height);
+        align-self: self-end;
+        margin-left: 0;
+      }
+      ha-card.type-picture-glance .row:nth-child(3) {
+        display: none;
+      }
+      ha-card.type-media-control.tile {
+        aspect-ratio: 1
+      }
+      ha-card.type-media-control.tile .no-img {
+        width: 100% !important;
+      }
+      ha-card.type-media-control.tile .player {
+        flex-direction: column-reverse;
+        padding-bottom: 16px !important;
+      }
+      ha-card.type-media-control.tile .title-controls {
+        padding-top: 0;
+        padding-right: 24px;
+      }
+      ha-card.type-media-control.tile .media-info {
+        padding-bottom: 4px;
+      }
+      ha-card.type-media-control.tile .controls {
+        margin-left: 0 !important;
+        padding-inline-end: 0 !important;
+      }
+      ha-card.type-media-control .icon-name {
+        flex-direction: row-reverse;
+        width: 100%;
+        justify-content: space-between;
+      }
+      ha-card.type-media-control.tile .icon-name ha-state-icon {
+        padding-right: 0;
+      }
+      ha-card.type-weather-forecast.tile {
+        justify-content: space-between;
+      }
+      ha-card.type-weather-forecast.tile .content {
+        flex-direction: row-reverse;
+      }
+      ha-card.type-weather-forecast.tile .icon-image {
+        margin-left: 16px;
+        margin-right: 0;
+      }
+      :host([narrow]) ha-card.type-weather-forecast.tile .info {
+        padding-top: 0;
+        flex-direction: column;
+      }
+      ha-card.type-weather-forecast.tile .info {
+        padding-top: 0;
+      }
+      ha-card.type-weather-forecast.tile .state,
+      ha-card.type-weather-forecast.tile .temp-attribute .temp {
+        font-size: var(--h1-font-size);
+        line-height: 1.4;
+        font-weight: var(--h1-font-weight);
+      }
+      ha-card.type-weather-forecast.tile .name-state {
+        display: flex;
+        flex-direction: column-reverse;
+      }
+      :host([narrow]) ha-card.type-weather-forecast.tile .state {
+        font-size: var(--h1-font-size) !important;
+      }
+      ha-card.type-weather-forecast.tile .temp-attribute {
+        display: flex;
+        align-self: flex-end;
+      }
+      :host([narrow]) ha-card.type-weather-forecast.tile .temp-attribute {
+        text-align: left;
+        flex-direction: row;
+        display: flex;
+        align-self: flex-start;
+      }
+      ha-card.type-weather-forecast.tile .temp-attribute .temp {
+        font-size: var(--body-font-size);
+        font-weight: var(--body-font-weight);
+      }
+      :host([narrow]) ha-card.type-weather-forecast.tile .temp-attribute .temp {
+        font-size: var(--body-font-size);
+        font-weight: var(--body-font-weight);
+        padding-right: 8px;
+      }
+      ha-card.type-weather-forecast.tile .temp-attribute .temp span {
+        font-size: var(--body-font-size) !important;
+        font-weight: var(--body-font-weight) !important;
+        color: var(--secondary-text-color);
+        top: auto;
+      }
+      ha-card.type-weather-forecast.tile .name,
+      ha-card.type-weather-forecast.tile .attribute {
+        font-size: var(--body-font-size) !important;
+        line-height: var(--body-line-height);
+      }
+      ha-card.type-markdown.header {
+        background: none;
+      }
+      ha-card.type-markdown.section-header {
+        background: none;
+        aspect-ratio: 4/1;
+        display: flex;
+        align-items: self-end;
+      }
+      ha-markdown {
+        padding: 0 12px 16px !important;
+      }
+      ha-markdown.no-header {
+        padding: 16px 12px !important;
+      }
+    $: |
+      .card-header,
+      .card-header .name,
+      :host ::slotted(.card-header),
+      ha-card.type-area .name,
+      ha-card.type-picture-entity .footer {
+        font-size: var(--card-title-font-size) !important;
+        line-height: var(--card-title-line-height) !important;
+        font-weight: var(--card-title-font-weight) !important;
+        letter-spacing: 0;
+      }
+    ha-full-calendar$: |
+      .header h1 {
+        font-size: var(--card-title-font-size);
+        line-height: var(--card-title-line-height);
+        font-weight: var(--card-title-font-weight);
+        letter-spacing: 0;
+      }
+    statistics-chart$ha-chart-base$: |
+      .chartLegend {
+        font-size: var(--h6-font-size);
+        text-transform: uppercase;
+        font-weight: var(--h6-font-weight);
+        text-align: left !important;
+        padding-bottom: 16px;
+      }
+      .chartLegend .bullet,
+      .chartTooltip .bullet {
+        border-radius: 0px;
+        border-width: 4px;
+        height: 8px;
+        width: 8px;
+      }
+    state-history-charts$state-history-chart-line$ha-chart-base$: |
+      .chartLegend {
+        font-size: var(--h6-font-size);
+        text-transform: uppercase;
+        font-weight: var(--h6-font-weight);
+        text-align: left !important;
+        padding-bottom: 16px;
+      }
+      .chartLegend .bullet,
+      .chartTooltip .bullet {
+        border-radius: 0px;
+        border-width: 4px;
+        height: 8px;
+        width: 8px;
+      }
+    ha-gauge$: |
+      .dial,
+      .value,
+      .level {
+        stroke-width: 4 !important;
+      }
+      .dial {
+        stroke: var(--secondary-background-color) !important;
+      }
+      .text {
+        top: 42%;
+        font-weight: 100;
+      }
+      .value-text {
+        font-size: var(--h1-font-size);
+      }
+    ha-markdown$: |
+      h1 {
+        font-size: var(--title-font-size);
+        font-weight: var(--title-font-weight);
+        line-height: var(--title-line-height);
+        margin-left: -2px;
+        margin-block-end: -8px;
+      }
+      h2 {
+        font-size: var(--h2-font-size);
+        font-weight: var(--h2-font-weight);
+        line-height: var(--h2-line-height);
+      }
+      h3 {
+        font-size: var(--h3-font-size);
+        font-weight: var(--h3-font-weight);
+        line-height: var(--h3-line-height);
+      }
+      h4 {
+        font-size: var(--h4-font-size);
+        font-weight: var(--h4-font-weight);
+        line-height: var(--h4-line-height);
+      }
+      h5 {
+        font-size: var(--subtitle-font-size);
+        font-weight: var(--subtitle-font-weight);
+        line-height: var(--subtitle-line-height);
+      }
+      h6 {
+        font-size: var(--h6-font-size);
+        font-weight: var(--h6-font-weight);
+        line-height: var(--h6-line-height);
+        color: var(--secondary-text-color);
+      }
+
+
+  # ---------------------------------------------------------------------------
+  # GLANCE CARDS
+  # ---------------------------------------------------------------------------
+  # Restored verbatim from metro.yaml. "glance" is a real UIX type, so this
+  # block does fire and belongs on its own rather than folded into
+  # uix-card-yaml under an ha-card.type-glance scope.
+
+  uix-glance-yaml: |
+    .: |
+      state-badge {
+        --mdc-icon-size: 32px;
+        order: 0;
+      }
+      div.name {
+        font-size: var(--body-font-size);
+        color: var(--primary-font-color);
+        order: 1 !important;
+      }
+      div {
+        order: 2;
+        font-size: var(--small-font-size);
+        color: var(--secondary-text-color);
+        line-height: 1.33;
+        white-space: unset !important;
+      }
+
+
+  # ---------------------------------------------------------------------------
+  # MORE-INFO DIALOGS
+  # ---------------------------------------------------------------------------
+  # The dialog now forks by domain, so this block does too.
+  #
+  #  - Default domains (sensor, binary_sensor, update, person) still render the
+  #    classic state-card-display / state-info stack. Those elements survived,
+  #    but 2026 inserted a state-card-content wrapper between them and
+  #    ha-more-info-info, which is what silently broke the old paths: the
+  #    elements were still there, the chain had simply grown a level.
+  #  - Lights and the other rewritten domains render ha-more-info-state-header
+  #    over hui-tile-card instead, with .last-changed in place of .time-ago.
+  #
+  # The shell also moved: ha-header-bar became ha-dialog-header and the MDC
+  # surface became a Web Awesome wa-dialog, both now behind "$ ha-dialog $".
+  #
+  # Design target is the Sensor Example in the project README: a small
+  # uppercase title, a large thin left-aligned value, a tiny uppercase
+  # timestamp, and an accent glow around a flat sharp-cornered surface.
+  #
+  # Two path shapes appear below, and the difference is not cosmetic. UIX
+  # roots more-info styling at the ha-adaptive-dialog element itself, so:
+  #  - Shell paths open with a bare "$" to cross into that element's own
+  #    shadow root. Naming ha-adaptive-dialog as a step matches nothing,
+  #    because the traversal already starts there.
+  #  - Content paths open with an element name, since ha-more-info-info is
+  #    slotted light-DOM content of that same element.
+  # Verified on the running 2026.7.2 frontend with uix_style_path().
+  #
+  # This block was inert under card-mod from HA 2026.3 on, which is why the
+  # shell paths were wrong for so long: card-mod's hook ran
+  # ha-more-info-dialog.shadowRoot.querySelector("ha-dialog"), which went null
+  # once ha-adaptive-dialog was interposed, so it never acquired a root and
+  # never evaluated a path to fail visibly. See card-mod issue #595, closed as
+  # stale rather than fixed. UIX queries ha-adaptive-dialog first, so the block
+  # needed re-rooting rather than a rewrite.
+
+  uix-more-info-yaml: |
+    "$ ha-dialog $ ha-dialog-header $": |
+      .header-title {
+        font-size: var(--h5-font-size) !important;
+        font-weight: var(--h5-font-weight) !important;
+        line-height: 1.1 !important;
+        white-space: normal;
+      }
+      .header-subtitle {
+        font-size: var(--h6-font-size);
+        color: var(--secondary-text-color);
+        text-transform: uppercase;
+      }
+      .title button.breadcrumb {
+        text-transform: uppercase;
+        font-size: var(--ha-font-size-s);
+      }
+    # The blur belongs on ::backdrop, not on .dialog. Web Awesome renders the
+    # surface as a native top-layer <dialog>, where backdrop-filter samples the
+    # top layer rather than the page: it paints nothing and still forces a
+    # full-scene snapshot, expensive enough to stall getComputedStyle on this
+    # element for over 30 seconds. The ::backdrop pseudo-element is the layer
+    # that actually sits over the page, so the blur lands there and is cheap.
+    # brightness(0.68) is Web Awesome's own scrim value, repeated because a
+    # filter list replaces rather than merges, and !important is needed to beat
+    # the wa-dialog default.
+    "$ ha-dialog $ wa-dialog $": |
+      .dialog {
+        background-color: rgba(var(--rgb-mdc-theme-surface), .5) !important;
+        border-radius: var(--ha-dialog-border-radius) !important;
+        box-shadow:
+          0 0px 16px 4px rgba(var(--dialog-box-shadow), .15),
+          0 16px 64px 32px rgba(var(--dialog-box-shadow), .5) !important;
+      }
+      .dialog::backdrop {
+        backdrop-filter: blur(16px) brightness(0.68) !important;
+        -webkit-backdrop-filter: blur(16px) brightness(0.68) !important;
+      }
+
+    ha-more-info-info$state-card-content$state-card-display$: |
+      .state {
+        margin-left: 46px !important;
+        font-size: var(--h1-font-size);
+        font-weight: var(--h1-font-weight);
+        text-align: left !important;
+        line-height: 1.1;
+        justify-content: flex-start !important;
+      }
+      .layout.horizontal {
+        flex-direction: column-reverse !important;
+      }
+      state-info {
+        margin-left: -8px;
+        margin-top: -42px;
+      }
+    ha-more-info-info$state-card-content$state-card-display$state-info$: |
+      .name { display: none; }
+      .time-ago {
+        margin-top: 42px;
+        font-size: var(--h6-font-size);
+        text-transform: uppercase;
+      }
+      state-badge {
+        width: 32px !important;
+        height: 32px !important;
+        border-radius: 0 !important;
+        margin: 4px 8px 8px 8px;
+      }
+      state-badge[icon] {
+        margin: 0 0 0 8px !important;
+      }
+
+    ha-more-info-info$more-info-content$more-info-default$ha-attributes$: |
+      .data-entry { flex-direction: column !important; }
+      .key {
+        font-size: var(--h6-font-size);
+        text-transform: uppercase;
+        line-height: 1.1;
+      }
+      .data-entry .value {
+        text-align: left !important;
+        font-size: var(--h2-font-size);
+        font-weight: var(--h2-font-weight);
+        line-height: 1.1;
+        margin-bottom: 16px;
+        max-width: none !important;
+      }
+      .data-entry:last-child .value {
+        margin-bottom: 0;
+      }
+
+    ha-more-info-info$ha-more-info-history$statistics-chart$ha-chart-base$: |
+      .chartLegend {
+        font-size: var(--h6-font-size);
+        text-transform: uppercase;
+        font-weight: var(--h6-font-weight);
+        text-align: left !important;
+        padding-bottom: 16px;
+      }
+      .chartLegend .bullet,
+      .chartTooltip .bullet {
+        border-radius: 0px;
+        border-width: 4px;
+        height: 8px;
+        width: 8px;
+      }
+
+    ha-more-info-info$ha-more-info-state-header$: |
+      .state {
+        font-size: var(--h1-font-size) !important;
+        font-weight: var(--h1-font-weight) !important;
+        text-align: left !important;
+        line-height: 1.1 !important;
+      }
+      .last-changed {
+        font-size: var(--h6-font-size) !important;
+        font-weight: var(--h6-font-weight) !important;
+        text-transform: uppercase;
+        text-align: left !important;
+      }
+      .time-row {
+        justify-content: flex-start !important;
+      }
+
+  # TODO: the rewritten domains (light, switch, climate, cover, media_player)
+  # now compose hui-tile-card and hui-card-features inside the dialog rather
+  # than the classic stack. The header rule above reaches their hero value,
+  # but the controls beneath it are unstyled and want a pass with eyes on a
+  # live light dialog.
+  #
+  # FIXME: the ha-attributes chain above is inferred from the 2022 layout. The
+  # audit sensor exposed no extra attributes, so ha-attributes never rendered
+  # and the path is unconfirmed. Open an entity that has attributes and check
+  # before trusting it.
+
+
+  # ---------------------------------------------------------------------------
+  # ROOT CHROME
+  # ---------------------------------------------------------------------------
+  # 2026.6 deleted ha-app-layout, app-header, app-toolbar and ha-tabs. The view
+  # switcher is now ha-tab-group with ha-tab-group-tab children, sitting
+  # directly in hui-root's shadow root, and the active tab marks itself with
+  # the "active" attribute rather than an .iron-selected wrapper class.
+
+  uix-root-yaml: |
+    .: |
+      ha-tab-group-tab {
+        font-size: var(--h5-font-size);
+        line-height: 1.1;
+        font-weight: var(--h5-font-weight);
+        text-transform: uppercase;
+      }
+      ha-tab-group-tab[active] {
+        font-weight: 600;
+      }
+      ha-menu-button {
+        margin-left: 8px !important;
+      }
+
+
+  # ---------------------------------------------------------------------------
+  # SIDEBAR
+  # ---------------------------------------------------------------------------
+  # paper-icon-item became ha-list-item-button and .iron-selected became a
+  # plain .selected class on the item itself.
+
+  uix-sidebar: |
+    .menu .title {
+      font-weight: 600;
+    }
+    ha-list-item-button {
+      font-weight: normal !important;
+    }
+    ha-list-item-button.selected {
+      border-left: 3px solid var(--accent-color) !important;
+      border-radius: var(--ha-card-border-radius) !important;
+    }
+
+
+############################################
+############################################
+############################################
+
+# Color Variations
+
+# So happy that YAML Anchors work so I don't need to duplicate code a billion times.
+# It's relatively easy to create your own theme. You just need to provide the colors.
+
+# Each family carries a --ha-color-primary-05..95 ramp alongside the legacy
+# primary/accent pair. The ramp is generated by the same OKLCH curve the
+# frontend runs in src/common/color/palette.ts (generateColorPalette), with
+# the family colour landing on step 50. That matches what Home Assistant does
+# for its own default theme when a colour is picked in the profile UI, where
+# --primary-color is set to the picked colour while loud fills resolve to the
+# darker step 40. Custom YAML themes never reach that code path, which is why
+# the ramp has to be written out by hand here.
+#
+# Steps are mode-independent by design: the frontend's dark mode remaps the
+# semantic layer onto the low end of the same ramp rather than swapping ramps.
+
+
+Metro Red 2026: &metro-red
+  <<: *common-uix-mods
+  uix-theme: "Metro Red 2026"
+
+  primary-color: "#C30052"
+  rgb-primary-color: "195,0,82"
+  rgb-primary-color-darker: "144, 0, 60"
+  rgb-primary-color-lighter: "233, 0, 98"
+  hue-primary-color: "335deg"
+
+  accent-color: "#e90062"
+  rgb-accent-color: "233, 0, 98"
+
+  ha-color-primary-05: "#190000"
+  ha-color-primary-10: "#2b0000"
+  ha-color-primary-20: "#510006"
+  ha-color-primary-30: "#76001d"
+  ha-color-primary-40: "#9c0036"
+  ha-color-primary-50: "#c30052"
+  ha-color-primary-60: "#dd5074"
+  ha-color-primary-70: "#f47f98"
+  ha-color-primary-80: "#ffacbd"
+  ha-color-primary-90: "#ffd8e3"
+  ha-color-primary-95: "#ffeef7"
+
+  modes:
+    dark:
+      <<: *metro-common-dark
+    light:
+      <<: *metro-common-light
+
+Fluent Red 2026:
+  <<: *metro-red
+  uix-theme: "Fluent Red 2026"
+
+  modes:
+    dark:
+      <<: *fluent-common-dark
+      primary-background-color: "rgb(27,24,25)"
+      rgb-primary-background-color: "27,24,25"
+      secondary-background-color: "rgb(67,61,63)"
+      rgb-secondary-background-color: "67,61,63"
+      card-background-color: "rgb(40,36,38)"
+      rgb-card-background-color: "40,36,38"
+
+    light:
+      <<: *fluent-common-light
+      secondary-background-color: "rgb(249,210,226)"
+      rgb-secondary-background-color: "249,210,226"
+      card-background-color: "rgb(245,239,242)"
+      rgb-card-background-color: "245,239,242"
+
+
+
+Metro Blue 2026: &metro-blue
+  <<: *common-uix-mods
+  uix-theme: "Metro Blue 2026"
+
+  primary-color: "#0078d7"
+  rgb-primary-color: "0,120,215"
+  rgb-primary-color-darker: "0,91,163"
+  rgb-primary-color-lighter: "0,141,253"
+  hue-primary-color: "207deg"
+
+  accent-color: "#008dfd"
+  rgb-accent-color: "0,141,253"
+
+  ha-color-primary-05: "#08002e"
+  ha-color-primary-10: "#03003f"
+  ha-color-primary-20: "#000c63"
+  ha-color-primary-30: "#003388"
+  ha-color-primary-40: "#0055af"
+  ha-color-primary-50: "#0078d7"
+  ha-color-primary-60: "#4a97e9"
+  ha-color-primary-70: "#78b6fa"
+  ha-color-primary-80: "#a5d4ff"
+  ha-color-primary-90: "#d1f3ff"
+  ha-color-primary-95: "#e7ffff"
+
+  modes:
+    dark:
+      <<: *metro-common-dark
+    light:
+      <<: *metro-common-light
+
+Fluent Blue 2026:
+  <<: *metro-blue
+  uix-theme: "Fluent Blue 2026"
+
+  modes:
+    dark:
+      <<: *fluent-common-dark
+      primary-background-color: "rgb(24,26,27)"
+      rgb-primary-background-color: "24,26,27"
+      secondary-background-color: "rgb(57,64,70)"
+      rgb-secondary-background-color: "57,64,70"
+      card-background-color: "rgb(36,38,40)"
+      rgb-card-background-color: "36,38,40"
+
+    light:
+      <<: *fluent-common-light
+      secondary-background-color: "rgb(210,231,249)"
+      rgb-secondary-background-color: "210,231,249"
+      card-background-color: "rgb(239,243,245)"
+      rgb-card-background-color: "239,243,245"
+
+
+
+Metro Green 2026: &metro-green
+  <<: *common-uix-mods
+  uix-theme: "Metro Green 2026"
+
+  primary-color: "#00cb6a"
+  rgb-primary-color: "0, 203, 106"
+  rgb-primary-color-darker: "0, 151, 79"
+  rgb-primary-color-lighter: "0, 241, 125"
+  hue-primary-color: "151deg"
+
+  accent-color: "#00f17d"
+  rgb-accent-color: "0, 241, 125"
+
+  ha-color-primary-05: "#000500"
+  ha-color-primary-10: "#001800"
+  ha-color-primary-20: "#004100"
+  ha-color-primary-30: "#006d0f"
+  ha-color-primary-40: "#009b3e"
+  ha-color-primary-50: "#00cb6a"
+  ha-color-primary-60: "#5bda87"
+  ha-color-primary-70: "#87e8a4"
+  ha-color-primary-80: "#aef6c1"
+  ha-color-primary-90: "#d2ffde"
+  ha-color-primary-95: "#e3ffec"
+
+  modes:
+    dark:
+      <<: *metro-common-dark
+    light:
+      <<: *metro-common-light
+
+Fluent Green 2026:
+  <<: *metro-green
+  uix-theme: "Fluent Green 2026"
+
+  modes:
+    dark:
+      <<: *fluent-common-dark
+      primary-background-color: "rgb(24,27,26)"
+      rgb-primary-background-color: "24,27,26"
+      secondary-background-color: "rgb(57,70,64)"
+      rgb-secondary-background-color: "57,70,64"
+      card-background-color: "rgb(36,40,38)"
+      rgb-card-background-color: "36,40,38"
+
+    light:
+      <<: *fluent-common-light
+      secondary-background-color: "rgb(210,249,231)"
+      rgb-secondary-background-color: "210,249,231"
+      card-background-color: "rgb(239,245,243)"
+      rgb-card-background-color: "239,245,243"
+
+
+
+Metro Orange 2026: &metro-orange
+  <<: *common-uix-mods
+  uix-theme: "Metro Orange 2026"
+
+  primary-color: "#ff8c00"
+  rgb-primary-color: "255, 140, 0"
+  rgb-primary-color-darker: "204, 112, 0"
+  rgb-primary-color-lighter: "255, 157, 0"
+  hue-primary-color: "33deg"
+
+  accent-color: "#ff9d00"
+  rgb-accent-color: "255, 157, 0"
+
+  ha-color-primary-05: "#190000"
+  ha-color-primary-10: "#330000"
+  ha-color-primary-20: "#640000"
+  ha-color-primary-30: "#962f00"
+  ha-color-primary-40: "#ca5d00"
+  ha-color-primary-50: "#ff8c00"
+  ha-color-primary-60: "#ffa552"
+  ha-color-primary-70: "#ffbd7d"
+  ha-color-primary-80: "#ffd4a4"
+  ha-color-primary-90: "#ffecc9"
+  ha-color-primary-95: "#fff7dc"
+
+  modes:
+    dark:
+      <<: *metro-common-dark
+    light:
+      <<: *metro-common-light
+
+Fluent Orange 2026:
+  <<: *metro-orange
+  uix-theme: "Fluent Orange 2026"
+
+  modes:
+    dark:
+      <<: *fluent-common-dark
+      primary-background-color: "rgb(27,26,24)"
+      rgb-primary-background-color: "27,26,24"
+      secondary-background-color: "rgb(70,64,57)"
+      rgb-secondary-background-color: "70,64,57"
+      card-background-color: "rgb(40,38,36)"
+      rgb-card-background-color: "40,38,36"
+
+    light:
+      <<: *fluent-common-light
+      secondary-background-color: "rgb(249,231,210)"
+      rgb-secondary-background-color: "249,231,210"
+      card-background-color: "rgb(245,243,239)"
+      rgb-card-background-color: "245,243,239"
+
+
+
+Metro Purple 2026: &metro-purple
+  <<: *common-uix-mods
+  uix-theme: "Metro Purple 2026"
+
+  primary-color: "#6a00cb"
+  rgb-primary-color: "106, 0, 203" # hsl(hue,100,42)
+  rgb-primary-color-darker: "105, 0, 204" # hsl(hue,100,32)
+  rgb-primary-color-lighter: "169, 77, 255" # hsl(hue,100,50)
+  hue-primary-color: "271deg"
+
+  accent-color: "#A94DFF"
+  rgb-accent-color: "169, 77, 255"
+
+  ha-color-primary-05: "#12003c"
+  ha-color-primary-10: "#19004b"
+  ha-color-primary-20: "#290069"
+  ha-color-primary-30: "#3c0089"
+  ha-color-primary-40: "#5200aa"
+  ha-color-primary-50: "#6a00cb"
+  ha-color-primary-60: "#8852e3"
+  ha-color-primary-70: "#a883f9"
+  ha-color-primary-80: "#cbb1ff"
+  ha-color-primary-90: "#f0dfff"
+  ha-color-primary-95: "#fff6ff"
+
+  modes:
+    dark:
+      <<: *metro-common-dark
+    light:
+      <<: *metro-common-light
+
+Fluent Purple 2026:
+  <<: *metro-purple
+  uix-theme: "Fluent Purple 2026"
+
+  modes:
+    dark:
+      <<: *fluent-common-dark
+      primary-background-color: "rgb(26,24,27)" # hsl(hue,5,10)
+      rgb-primary-background-color: "26,24,27"
+      secondary-background-color: "rgb(64,57,70)" # hsl(hue,10,25)
+      rgb-secondary-background-color: "64,57,70"
+      card-background-color: "rgb(38,36,40)" # hsl(hue,5,15)
+      rgb-card-background-color: "38,36,40"
+
+    light:
+      <<: *fluent-common-light
+      secondary-background-color: "rgb(230,210,249)" # hsl(hue,75,90)
+      rgb-secondary-background-color: "230,210,249"
+      card-background-color: "rgb(242,239,245)" # hsl(hue,25,95)
+      rgb-card-background-color: "242,239,245"
+
+
+
+# Use the following as the template for your custom color theme.
+# Generate the eleven ramp steps with the OKLCH curve described above, or
+# temporarily pick your colour in the profile UI under the default theme and
+# read the computed --ha-color-primary-* values out of devtools.
+
+Metro Slate 2026: &metro-slate
+  <<: *common-uix-mods
+  uix-theme: "Metro Slate 2026"
+
+  primary-color: "#4f5a68"
+  rgb-primary-color: "79,90,104"
+  rgb-primary-color-darker: "57,65,76"
+  rgb-primary-color-lighter: "101,115,134"
+  hue-primary-color: "214deg"
+
+  accent-color: "#677385"
+  rgb-accent-color: "101,115,134"
+
+  ha-color-primary-05: "#000002"
+  ha-color-primary-10: "#000309"
+  ha-color-primary-20: "#0b131e"
+  ha-color-primary-30: "#202935"
+  ha-color-primary-40: "#37414e"
+  ha-color-primary-50: "#4f5a68"
+  ha-color-primary-60: "#727c89"
+  ha-color-primary-70: "#97a0ab"
+  ha-color-primary-80: "#bec5ce"
+  ha-color-primary-90: "#e7ecf2"
+  ha-color-primary-95: "#fcffff"
+
+  modes:
+    dark:
+      <<: *metro-common-dark
+    light:
+      <<: *metro-common-light
+
+
+Fluent Slate 2026:
+  <<: *metro-slate
+  uix-theme: "Fluent Slate 2026"
+
+  modes:
+    dark:
+      <<: *fluent-common-dark
+      primary-background-color: "rgb(24,25,27)"
+      rgb-primary-background-color: "24,25,27"
+      secondary-background-color: "rgb(57,63,70)"
+      rgb-secondary-background-color: "57,63,70"
+      card-background-color: "rgb(36,38,40)"
+      rgb-card-background-color: "36,38,40"
+
+    light:
+      <<: *fluent-common-light
+      secondary-background-color: "rgb(223,229,236)"
+      rgb-secondary-background-color: "223,229,236"
+      card-background-color: "rgb(240,242,244)"
+      rgb-card-background-color: "240,242,244"
+
+
+
+# Paste your custom color themes here.
