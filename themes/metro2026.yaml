@@ -795,8 +795,9 @@ ________________________________________Common Base 2026 5 (Do Not Use): &common
         position: absolute;
         right: 12px;
       }
+      /* The dial is centred on the card. */
       :host(.type-light.tile) #controls {
-        height: calc(100% - 40px);
+        height: 100%;
         display: flex;
         align-items: center;
         justify-content: center;
