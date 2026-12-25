@@ -578,8 +578,8 @@ ________________________________________Common Base 2026 5 (Do Not Use): &common
   # CARDS
   # ---------------------------------------------------------------------------
   # Add "uix: class: tile" to turn a Button, Entity, Sensor, Light,
-  # Thermostat, Gauge, Media Control, Weather Forecast or Tile card into a
-  # Live Tile. Add "wide" for a 2:1 tile.
+  # Thermostat, Humidifier, Gauge, Media Control, Weather Forecast or Tile
+  # card into a Live Tile. Add "wide" for a 2:1 tile.
 
   uix-card-yaml: |
     .: |
@@ -651,6 +651,7 @@ ________________________________________Common Base 2026 5 (Do Not Use): &common
       :host(.type-entity.tile) ha-card,
       :host(.type-light.tile) ha-card,
       :host(.type-thermostat.tile) ha-card,
+      :host(.type-humidifier.tile) ha-card,
       :host(.type-gauge.tile) ha-card,
       :host(.type-tile.tile) ha-card {
         aspect-ratio: 1;
@@ -659,6 +660,7 @@ ________________________________________Common Base 2026 5 (Do Not Use): &common
       :host(.type-entity.tile.wide) ha-card,
       :host(.type-light.tile.wide) ha-card,
       :host(.type-thermostat.tile.wide) ha-card,
+      :host(.type-humidifier.tile.wide) ha-card,
       :host(.type-gauge.tile.wide) ha-card,
       :host(.type-tile.tile.wide) ha-card {
         aspect-ratio: 2;
@@ -715,6 +717,7 @@ ________________________________________Common Base 2026 5 (Do Not Use): &common
       :host(.type-button.tile) ha-state-icon + span,
       :host(.type-light.tile) #info,
       :host(.type-thermostat.tile) .title,
+      :host(.type-humidifier.tile) .title,
       :host(.type-gauge.tile) .title {
         font-size: var(--body-font-size);
         position: absolute;
@@ -805,28 +808,34 @@ ________________________________________Common Base 2026 5 (Do Not Use): &common
         min-width: 0 !important;
         margin: 0 auto;
       }
-      :host(.type-thermostat.tile) .title {
+      :host(.type-thermostat.tile) .title,
+      :host(.type-humidifier.tile) .title {
         margin: 0;
         line-height: var(--body-line-height);
       }
-      :host(.type-thermostat.tile) .container {
+      /* The dial is centred on the card. */
+      :host(.type-thermostat.tile) .container,
+      :host(.type-humidifier.tile) .container {
         width: 100%;
         height: 100%;
         box-sizing: border-box;
-        padding: 0 0 40px !important;
+        padding: 0 !important;
         display: flex;
         align-items: center;
         justify-content: center;
       }
       /* With features, the name goes on top so the features can sit below. */
-      :host(.type-thermostat.tile) ha-card:has(hui-card-features) .title {
+      :host(.type-thermostat.tile) ha-card:has(hui-card-features) .title,
+      :host(.type-humidifier.tile) ha-card:has(hui-card-features) .title {
         top: 0;
         bottom: auto;
       }
-      :host(.type-thermostat.tile) ha-card:has(hui-card-features) .container {
+      :host(.type-thermostat.tile) ha-card:has(hui-card-features) .container,
+      :host(.type-humidifier.tile) ha-card:has(hui-card-features) .container {
         padding: 40px 0 0 !important;
       }
-      :host(.type-thermostat.tile) ha-state-control-climate-temperature {
+      :host(.type-thermostat.tile) ha-state-control-climate-temperature,
+      :host(.type-humidifier.tile) ha-state-control-humidifier-humidity {
         width: 75%;
         max-width: none;
         padding: 0;
@@ -839,9 +848,12 @@ ________________________________________Common Base 2026 5 (Do Not Use): &common
       :host(.type-gauge.tile) ha-card {
         position: relative;
       }
+      /* The dial's centre is the centre of a square gauge box, so centring
+         the box on the card centres the dial. */
       :host(.type-gauge.tile) .gauge-container {
-        padding: 12px 12px 40px !important;
-        box-sizing: border-box;
+        position: absolute;
+        inset: 0;
+        padding: 0 !important;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -850,6 +862,11 @@ ________________________________________Common Base 2026 5 (Do Not Use): &common
         width: 75% !important;
         max-width: none !important;
         height: auto !important;
+        aspect-ratio: 1;
+        --metro-gauge-svg-margin: 0;
+        --metro-gauge-text-top: 50%;
+        --metro-gauge-text-bottom: auto;
+        --metro-gauge-text-shift: -50%;
       }
       :host(.type-gauge.tile) .title {
         margin: 0;
@@ -892,12 +909,16 @@ ________________________________________Common Base 2026 5 (Do Not Use): &common
       :host(.type-media-control.tile) ha-card {
         aspect-ratio: 1;
       }
+      /* Placeholder icon sits a little high so the buttons clear it. */
       :host(.type-media-control.tile) .no-img {
         width: 100% !important;
         background-size: 40px !important;
+        background-position: center 35% !important;
       }
+      /* Buttons sit at the bottom, just above the name. */
       :host(.type-media-control.tile) .player {
         flex-direction: column-reverse;
+        justify-content: flex-start !important;
         padding: 12px 12px 10px !important;
       }
       :host(.type-media-control.tile) .title-controls {
@@ -1129,12 +1150,22 @@ ________________________________________Common Base 2026 5 (Do Not Use): &common
       .levels-base {
         stroke: var(--slider-track-color) !important;
       }
+      /* Gauge tiles set these variables to centre the value in the dial. */
+      .text {
+        top: var(--metro-gauge-text-top, 42%);
+        bottom: var(--metro-gauge-text-bottom, 10%) !important;
+        transform: translate(-50%, var(--metro-gauge-text-shift, 0%)) !important;
+        font-weight: 100;
+      }
+      .value-text {
+        font-size: var(--h1-font-size);
+      }
       /* Without a needle, redraws the arc as a 270 degree dial like the
          light card. The arc keeps the half circle's length (radius 26.667)
          so HA's value offset still lands right, then scales up 1.5x. */
       svg.gauge:not(:has(.needle)) {
         overflow: visible;
-        margin-bottom: 25%;
+        margin-bottom: var(--metro-gauge-svg-margin, 25%);
       }
       svg.gauge:not(:has(.needle)) .levels-base,
       svg.gauge:not(:has(.needle)) .value {
@@ -1155,7 +1186,7 @@ ________________________________________Common Base 2026 5 (Do Not Use): &common
          from the entity. */
       svg.gauge {
         overflow: visible;
-        margin-bottom: 25%;
+        margin-bottom: var(--metro-gauge-svg-margin, 25%);
       }
       .levels-base {
         d: path("M -18.856 18.856 A 26.667 26.667 0 1 1 18.856 18.856");
@@ -1175,13 +1206,6 @@ ________________________________________Common Base 2026 5 (Do Not Use): &common
     hui-graph-header-footer$hui-graph-base$: |
       .fill {
         opacity: 0.15;
-      }
-      .text {
-        top: 42%;
-        font-weight: 100;
-      }
-      .value-text {
-        font-size: var(--h1-font-size);
       }
     ha-markdown$: |
       h1 {
