@@ -1084,8 +1084,9 @@ ________________________________________Common Base 5 (Do Not Use): &common-uix-
         height: 28px;
       }
       :host(.type-weather-forecast.tile.wide) .icon-image > * {
-        width: 28px;
-        height: 28px;
+        flex: none;
+        width: 28px !important;
+        height: 28px !important;
         --mdc-icon-size: 28px;
       }
       :host(.type-weather-forecast.tile.wide) .temp-attribute .temp {
