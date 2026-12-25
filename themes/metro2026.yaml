@@ -573,8 +573,8 @@ ________________________________________Common Base 2026 5 (Do Not Use): &common
   # ---------------------------------------------------------------------------
   # Same as metro.yaml.
   #
-  # TODO: Check the gauge, area, picture-entity, glance and weather-forecast
-  # rules on a live view.
+  # TODO: Restyle Button, Light, Media Control, Thermostat, Gauge, Weather
+  # forecast, the graph legends, Calendar and Markdown for HA 2026.12.
 
   uix-card-yaml: |
     .: |
@@ -614,8 +614,8 @@ ________________________________________Common Base 2026 5 (Do Not Use): &common
       .card-header,
       .card-header .name,
       :host ::slotted(.card-header),
-      ha-card.type-picture-entity .footer.single,
-      ha-card.type-media-control hui-marquee {
+      :host(.type-picture-entity) .footer.single,
+      :host(.type-media-control) hui-marquee {
         font-size: var(--card-title-font-size) !important;
         line-height: var(--card-title-line-height) !important;
         font-weight: var(--card-title-font-weight) !important;
@@ -633,32 +633,33 @@ ________________________________________Common Base 2026 5 (Do Not Use): &common
       .entities {
         align-items: flex-start !important;
       }
-      ha-card.type-button.tile,
-      ha-card.type-entity.tile,
-      ha-card.type-light.tile,
-      ha-card.type-thermostat.tile,
-      ha-card.type-gauge.tile,
-      :host([narrow]) ha-card.type-weather-forecast.tile {
+      :host(.type-button.tile) ha-card,
+      :host(.type-entity.tile) ha-card,
+      :host(.type-light.tile) ha-card,
+      :host(.type-thermostat.tile) ha-card,
+      :host(.type-gauge.tile) ha-card,
+      :host([narrow].type-weather-forecast.tile) ha-card {
         aspect-ratio: 1;
       }
-      ha-card.type-button.tile.wide,
-      ha-card.type-entity.tile.wide,
-      ha-card.type-light.tile.wide,
-      ha-card.type-thermostat.tile.wide,
-      ha-card.type-gauge.tile.wide,
-      :host([narrow]) ha-card.type-weather-forecast.tile.wide {
+      :host(.type-button.tile.wide) ha-card,
+      :host(.type-entity.tile.wide) ha-card,
+      :host(.type-light.tile.wide) ha-card,
+      :host(.type-thermostat.tile.wide) ha-card,
+      :host(.type-gauge.tile.wide) ha-card,
+      :host([narrow].type-weather-forecast.tile.wide) ha-card {
         aspect-ratio: 2;
       }
-      ha-card.type-button.tile:has(ha-state-icon[data-state="on"]) {
+      :host(.type-button.tile) ha-card:has(ha-state-icon[data-state="on"]) {
         background: var(--primary-color);
       }
-      ha-card.type-button.tile ha-state-icon {
-        width: 33%;
+      :host(.type-button.tile) ha-state-icon {
+        width: 40px;
+        --mdc-icon-size: 40px;
       }
-      ha-card.type-button.tile ha-state-icon[data-state="on"] {
+      :host(.type-button.tile) ha-state-icon[data-state="on"] {
         color: var(--primary-text-color) !important;
       }
-      ha-card.type-button.tile .state {
+      :host(.type-button.tile) .state {
         color: var(--secondary-text-color) !important;
         font-size: var(--body-font-size);
         position: absolute;
@@ -668,10 +669,10 @@ ________________________________________Common Base 2026 5 (Do Not Use): &common
         padding: 12px;
         width: 33%;
       }
-      ha-card.type-button.tile ha-state-icon + span,
-      ha-card.type-light.tile #info,
-      ha-card.type-thermostat.tile #info,
-      ha-card.type-gauge.tile .name {
+      :host(.type-button.tile) ha-state-icon + span,
+      :host(.type-light.tile) #info,
+      :host(.type-thermostat.tile) #info,
+      :host(.type-gauge.tile) .name {
         font-size: var(--body-font-size);
         position: absolute;
         bottom: 0;
@@ -683,92 +684,111 @@ ________________________________________Common Base 2026 5 (Do Not Use): &common
         text-overflow: ellipsis;
         overflow: hidden;
       }
-      ha-card.type-entity.tile {
+      :host(.type-button.tile) ha-state-icon + span {
+        width: calc(67% - 24px);
+      }
+      :host(.type-entity.tile) ha-card {
         flex-direction: column-reverse;
         overflow: hidden;
       }
-      ha-card.type-entity.tile .header {
+      :host(.type-entity.tile) .header {
         position: absolute;
         padding: 8px 8px 12px 12px;
         bottom: 0;
         width: calc(100% - 20px);
       }
-      ha-card.type-entity.tile .header .icon {
+      :host(.type-entity.tile) .header .icon {
         align-self: flex-end;
       }
-      ha-card.type-entity.tile .info {
+      :host(.type-entity.tile) .info {
         order: 3;
         padding: 10px 12px !important;
         margin-top: 0;
       }
-      ha-card.type-entity.tile:not(.large) .value {
+      :host(.type-entity.tile:not(.large)) .value {
         font-size: var(--h2-font-size);
       }
-      ha-card.type-entity.tile hui-graph-header-footer {
+      :host(.type-entity.tile) hui-graph-header-footer {
         border-bottom: 48px solid rgba(var(--rgb-accent-color), .1);
       }
-      ha-card.type-light.tile .brightness {
+      :host(.type-sensor.tile) ha-card {
+        aspect-ratio: 1;
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+      :host(.type-sensor.tile) .info {
+        order: -1;
+        padding: 8px 12px 0 !important;
+        margin-top: 0;
+      }
+      :host(.type-sensor.tile) .value {
+        font-size: var(--h3-font-size);
+        font-weight: var(--h3-font-weight);
+        white-space: nowrap;
+      }
+      :host(.type-sensor.tile) .header {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        padding: 4px 8px 10px 12px;
+        z-index: 2;
+      }
+      :host(.type-sensor.tile) .footer {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        border-bottom: 3.25rem solid rgba(var(--rgb-accent-color), .15);
+      }
+      :host(.type-light.tile) .brightness {
         color: var(--secondary-text-color);
         font-size: var(--body-font-size);
         position: absolute;
         right: 12px;
       }
-      ha-card.type-light.tile #slider,
-      ha-card.type-thermostat.tile #slider {
+      :host(.type-thermostat.tile) #slider {
         max-width: inherit !important;
         min-width: inherit !important;
       }
-      ha-card.type-thermostat.tile #slider-center {
+      :host(.type-light.tile) #controls {
+        height: calc(100% - 40px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      :host(.type-light.tile) #slider {
+        width: 75% !important;
+        height: auto;
+        max-width: none !important;
+        min-width: 0 !important;
+        margin: 0 auto;
+      }
+      :host(.type-thermostat.tile) #slider-center {
         width: 75%;
         height: 75%;
         left: 12.5%;
         top: 12.5%;
       }
-      ha-card.type-light.tile #slider ha-icon-button {
-        width: 40%;
+      :host(.type-light.tile) #slider .light-button {
+        width: 40px !important;
+        height: 40px;
+        --mdc-icon-size: 40px;
       }
-      ha-card.type-gauge.tile ha-gauge {
+      :host(.type-gauge.tile) ha-gauge {
         max-width: none;
         padding-bottom: 50%;
       }
-      ha-card.type-thermostat.tile #info #modes {
+      :host(.type-thermostat.tile) #info #modes {
         text-align: center;
       }
-      ha-card.type-thermostat.tile #slider-center #temperature text,
-      ha-card.type-gauge.tile .value-text {
+      :host(.type-thermostat.tile) #slider-center #temperature text,
+      :host(.type-gauge.tile) .value-text {
         font-weight: 100;
       }
-      ha-card.type-area {
-        padding-bottom: 50%;
-      }
-      ha-card.type-area .bottom {
-        position: absolute;
-        padding: 16px 16px 12px 12px !important;
-        flex-direction: column-reverse;
-        align-items: flex-start;
-        width: calc(100% - 28px);
-        height: calc(100% - 28px);
-      }
-      ha-card.type-area .buttons {
-        align-self: self-end;
-      }
-      ha-card.type-area .bottom > div:first-child {
-        display: flex;
-        flex-direction: row;
-        justify-content: space-between;
-        width: 100%;
-      }
-      ha-card.type-area .bottom .name {
-        align-self: flex-end;
-      }
-      ha-card.type-area .sensors {
-        font-size: var(--body-font-size);
-        display: flex;
-        --mdc-icon-size: 16px;
-        align-items: flex-end;
-        gap: 8px;
-      }
-      ha-card.type-picture-entity .footer {
+      :host(.type-picture-entity) .footer {
         background: linear-gradient(to bottom, rgba(var(--rgb-primary-background-color),.75), transparent);
         text-align: left;
         top: 0;
@@ -776,122 +796,123 @@ ________________________________________Common Base 2026 5 (Do Not Use): &common
         padding: 12px 12px 48px;
         font-size: var(--body-font-size);
       }
-      ha-card.type-picture-entity .footer.both {
+      :host(.type-picture-entity) .footer.both {
         flex-direction: column;
         justify-content: flex-start;
       }
-      ha-card.type-picture-entity .footer.both div:nth-child(2) {
+      :host(.type-picture-entity) .footer.both div:nth-child(2) {
         font-size: var(--h1-font-size);
         font-weight: var(--h1-font-weight);
         line-height: 1.4 !important;
       }
-      ha-card.type-picture-glance .box {
+      :host(.type-picture-glance) .box {
         padding: 12px;
         background: linear-gradient(to top, rgba(var(--rgb-primary-background-color),.75), transparent);
       }
-      ha-card.type-picture-glance .title {
+      :host(.type-picture-glance) .title {
         font-size: var(--body-font-size);
         font-weight: var(--body-font-weight);
         line-height: var(--body-line-height);
         align-self: self-end;
         margin-left: 0;
       }
-      ha-card.type-picture-glance .row:nth-child(3) {
+      :host(.type-picture-glance) .row:nth-child(3) {
         display: none;
       }
-      ha-card.type-media-control.tile {
+      :host(.type-media-control.tile) ha-card {
         aspect-ratio: 1
       }
-      ha-card.type-media-control.tile .no-img {
+      :host(.type-media-control.tile) .no-img {
         width: 100% !important;
+        background-size: 40px !important;
       }
-      ha-card.type-media-control.tile .player {
+      :host(.type-media-control.tile) .player {
         flex-direction: column-reverse;
         padding-bottom: 16px !important;
       }
-      ha-card.type-media-control.tile .title-controls {
+      :host(.type-media-control.tile) .title-controls {
         padding-top: 0;
         padding-right: 24px;
       }
-      ha-card.type-media-control.tile .media-info {
+      :host(.type-media-control.tile) .media-info {
         padding-bottom: 4px;
       }
-      ha-card.type-media-control.tile .controls {
+      :host(.type-media-control.tile) .controls {
         margin-left: 0 !important;
         padding-inline-end: 0 !important;
       }
-      ha-card.type-media-control .icon-name {
+      :host(.type-media-control) .icon-name {
         flex-direction: row-reverse;
         width: 100%;
         justify-content: space-between;
       }
-      ha-card.type-media-control.tile .icon-name ha-state-icon {
+      :host(.type-media-control.tile) .icon-name ha-state-icon {
         padding-right: 0;
       }
-      ha-card.type-weather-forecast.tile {
+      :host(.type-weather-forecast.tile) ha-card {
         justify-content: space-between;
       }
-      ha-card.type-weather-forecast.tile .content {
+      :host(.type-weather-forecast.tile) .content {
         flex-direction: row-reverse;
       }
-      ha-card.type-weather-forecast.tile .icon-image {
+      :host(.type-weather-forecast.tile) .icon-image {
         margin-left: 16px;
         margin-right: 0;
       }
-      :host([narrow]) ha-card.type-weather-forecast.tile .info {
+      :host([narrow].type-weather-forecast.tile) .info {
         padding-top: 0;
         flex-direction: column;
       }
-      ha-card.type-weather-forecast.tile .info {
+      :host(.type-weather-forecast.tile) .info {
         padding-top: 0;
       }
-      ha-card.type-weather-forecast.tile .state,
-      ha-card.type-weather-forecast.tile .temp-attribute .temp {
+      :host(.type-weather-forecast.tile) .state,
+      :host(.type-weather-forecast.tile) .temp-attribute .temp {
         font-size: var(--h1-font-size);
         line-height: 1.4;
         font-weight: var(--h1-font-weight);
       }
-      ha-card.type-weather-forecast.tile .name-state {
+      :host(.type-weather-forecast.tile) .name-state {
         display: flex;
         flex-direction: column-reverse;
       }
-      :host([narrow]) ha-card.type-weather-forecast.tile .state {
+      :host([narrow].type-weather-forecast.tile) .state {
         font-size: var(--h1-font-size) !important;
       }
-      ha-card.type-weather-forecast.tile .temp-attribute {
+      :host(.type-weather-forecast.tile) .temp-attribute {
         display: flex;
         align-self: flex-end;
       }
-      :host([narrow]) ha-card.type-weather-forecast.tile .temp-attribute {
+      :host([narrow].type-weather-forecast.tile) .temp-attribute {
         text-align: left;
         flex-direction: row;
         display: flex;
         align-self: flex-start;
       }
-      ha-card.type-weather-forecast.tile .temp-attribute .temp {
+      :host(.type-weather-forecast.tile) .temp-attribute .temp {
         font-size: var(--body-font-size);
         font-weight: var(--body-font-weight);
       }
-      :host([narrow]) ha-card.type-weather-forecast.tile .temp-attribute .temp {
+      :host([narrow].type-weather-forecast.tile) .temp-attribute .temp {
         font-size: var(--body-font-size);
         font-weight: var(--body-font-weight);
         padding-right: 8px;
       }
-      ha-card.type-weather-forecast.tile .temp-attribute .temp span {
+      :host(.type-weather-forecast.tile) .temp-attribute .temp span {
         font-size: var(--body-font-size) !important;
         font-weight: var(--body-font-weight) !important;
         color: var(--secondary-text-color);
         top: auto;
       }
-      ha-card.type-weather-forecast.tile .name,
-      ha-card.type-weather-forecast.tile .attribute {
+      :host(.type-weather-forecast.tile) .name,
+      :host(.type-weather-forecast.tile) .attribute {
         font-size: var(--body-font-size) !important;
         line-height: var(--body-line-height);
       }
-      ha-card.type-markdown.header {
+      :host(.type-markdown.header) ha-card {
         background: none;
       }
-      ha-card.type-markdown.section-header {
+      :host(.type-markdown.section-header) ha-card {
         background: none;
         aspect-ratio: 4/1;
         display: flex;
@@ -907,7 +928,6 @@ ________________________________________Common Base 2026 5 (Do Not Use): &common
       .card-header,
       .card-header .name,
       :host ::slotted(.card-header),
-      ha-card.type-area .name,
       ha-card.type-picture-entity .footer {
         font-size: var(--card-title-font-size) !important;
         line-height: var(--card-title-line-height) !important;
