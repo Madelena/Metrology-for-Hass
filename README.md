@@ -1,4 +1,4 @@
-![Collage of Screenshots showing the Metro theme in light and dark modes](https://user-images.githubusercontent.com/4341881/177700070-4b96ae79-a9d4-49fd-b373-9afc4b69415d.png)
+![Metrology 2026 Edition: a Workspace dashboard of Live Tiles in dark and light modes, with a more-info dialog](images/metrology-2026.png)
 
 # Metrology for Home Assistant
 
