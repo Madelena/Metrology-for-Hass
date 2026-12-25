@@ -1,4 +1,4 @@
-![Metrology 2026 Edition: a Workspace dashboard of Live Tiles in dark and light modes, with a more-info dialog](images/metrology-2026.png)
+![Metrology 3.0: a Workspace dashboard of Live Tiles in dark and light modes, with a more-info dialog](images/metrology-3.png)
 
 # Metrology for Home Assistant
 
@@ -8,7 +8,7 @@ Metrology is a practical series of app customizations and redesigns aimed at bri
 
 Here is a collection of themes, tweaks, and template buttons to make your Home Assistant look bold, modern, and clean.
 
-**Version 3.0 is the 2026 Edition**, rebuilt for the Home Assistant 2026 frontend. It restyles the built-in cards and dialogs with [UIX](https://uix.lf.technology) instead of card-mod, and it can turn built-in cards into Live Tiles. See [What's New in the 2026 Edition](#whats-new-in-the-2026-edition).
+**Version 3.0** is rebuilt for the Home Assistant 2026 frontend. It restyles the built-in cards and dialogs with [UIX](https://uix.lf.technology) instead of card-mod, and it can turn built-in cards into Live Tiles. See [What's New in 3.0](#whats-new-in-30).
 
 **Discuss this theme on [Home Assistant Community](https://community.home-assistant.io/t/metrology-metro-fluent-windows-themes-for-home-assistant/419530) or [Reddit](https://www.reddit.com/r/homeassistant/comments/ui1uga/theme_metrology_metro_fluent_windows_themes_for/).**
 
@@ -21,7 +21,7 @@ To check out what this theme is capable of, check out my [Home Assistant config]
 ## Table of Contents
 
 - [Metro Theme](#metro--fluent-themes)
-  - [What's New in the 2026 Edition](#whats-new-in-the-2026-edition)
+  - [What's New in 3.0](#whats-new-in-30)
   - [Screenshots](#screenshots)
   - [How to Install the Theme](#how-to-install-the-theme)
   - [Upgrading from the card-mod Edition](#upgrading-from-the-card-mod-edition)
@@ -63,7 +63,7 @@ Revamp your More Info cards and various system UI screens to look extra clean an
   </tr>
 </table>
 
-### What's New in the 2026 Edition
+### What's New in 3.0
 
 - **Rebuilt for Home Assistant 2026.** Colours come from full colour ramps, so every part of the new frontend picks up your theme colour instead of the default blue.
 - **UIX instead of card-mod.** Cards, more-info dialogs, the sidebar and the top bar are restyled through UIX, the successor to card-mod.
@@ -135,7 +135,7 @@ Segoe UI font is optional if you are already using Windows. If you are not using
 
 ### Upgrading from the card-mod Edition
 
-The 2026 Edition replaces `metro.yaml` and keeps the same theme names, so your selected theme carries over. You no longer need card-mod for this theme. Install UIX instead.
+Version 3.0 replaces `metro.yaml` and keeps the same theme names, so your selected theme carries over. You no longer need card-mod for this theme. Install UIX instead.
 
 If you tried an early 2026 build whose theme names ended in "2026", pick your theme again on your Profile page. Home Assistant falls back to its stock look when a selected theme no longer exists.
 
