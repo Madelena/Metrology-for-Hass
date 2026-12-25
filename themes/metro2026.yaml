@@ -160,6 +160,8 @@ ________________________________________Common Base 2026 (Do Not Use): &common-c
   ha-section-grid-row-gap: 4px
   ha-section-grid-column-gap: 4px
   ha-section-grid-row-height: "calc((100cqw - 44px) / 4 + 8px)"
+  # Narrower than HA's 500px so the squares stay tile sized.
+  ha-view-sections-column-max-width: 400px
 
   mush-spacing: 16px
   mush-icon-border-radius: 32px
@@ -431,6 +433,7 @@ ________________________________________Common Base 2026 3 (Do Not Use):
       ha-border-radius-5xl: 0
       ha-border-radius-6xl: 0
       ha-border-radius-pill: 0
+      ha-badge-border-radius: 0
 
 
       mdc-theme-surface: "rgb(24,24,24)"
@@ -460,6 +463,7 @@ ________________________________________Common Base 2026 3 (Do Not Use):
       ha-border-radius-5xl: 0
       ha-border-radius-6xl: 0
       ha-border-radius-pill: 0
+      ha-badge-border-radius: 0
 
 
       mdc-theme-surface: var(--primary-background-color)
@@ -578,10 +582,9 @@ ________________________________________Common Base 2026 5 (Do Not Use): &common
   # ---------------------------------------------------------------------------
   # CARDS
   # ---------------------------------------------------------------------------
-  # Same as metro.yaml.
-  #
-  # TODO: Restyle the graph legends, Calendar and the Markdown no-header
-  # padding for HA 2026.12.
+  # Add "uix: class: tile" to turn a Button, Entity, Sensor, Light,
+  # Thermostat, Gauge, Media Control, Weather Forecast or Tile card into a
+  # Live Tile. Add "wide" for a 2:1 tile.
 
   uix-card-yaml: |
     .: |
@@ -599,8 +602,17 @@ ________________________________________Common Base 2026 5 (Do Not Use): &common
         font-weight: var(--body-font-weight);
         color: var(--primary-text-color);
       }
-      ha-card.tile .name {
+      :host(.tile) .name {
         white-space: normal;
+      }
+      :host(.type-distribution) .value {
+        font-size: inherit;
+        font-weight: inherit;
+      }
+      /* Tiles with features: name on top, features at the bottom. */
+      ha-card:has(hui-card-features) ha-tile-container {
+        --metro-tile-align: flex-start;
+        --metro-tile-padding-top: 10px;
       }
       ha-card .info {
         line-height: 32px;
@@ -644,15 +656,46 @@ ________________________________________Common Base 2026 5 (Do Not Use): &common
       :host(.type-entity.tile) ha-card,
       :host(.type-light.tile) ha-card,
       :host(.type-thermostat.tile) ha-card,
-      :host(.type-gauge.tile) ha-card {
+      :host(.type-gauge.tile) ha-card,
+      :host(.type-tile.tile) ha-card {
         aspect-ratio: 1;
       }
       :host(.type-button.tile.wide) ha-card,
       :host(.type-entity.tile.wide) ha-card,
       :host(.type-light.tile.wide) ha-card,
       :host(.type-thermostat.tile.wide) ha-card,
-      :host(.type-gauge.tile.wide) ha-card {
+      :host(.type-gauge.tile.wide) ha-card,
+      :host(.type-tile.tile.wide) ha-card {
         aspect-ratio: 2;
+      }
+      /* In Sections the grid sets the height, so a full width turns the
+         aspect ratio off there. Masonry views still use it. */
+      :host(.tile) ha-card {
+        width: 100%;
+        box-sizing: border-box;
+      }
+      /* Tile card as a Live Tile: icon centred, name and state bottom-left.
+         With features, the name moves to the top so they don't overlap. */
+      :host(.type-tile.tile) ha-tile-icon {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        --tile-icon-size: 48px;
+        --mdc-icon-size: 40px;
+        --tile-icon-opacity: 0;
+        --tile-icon-hover-opacity: 0.1;
+      }
+      :host(.type-tile.tile) ha-tile-info {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        padding: 12px;
+      }
+      :host(.type-tile.tile) ha-card:has(hui-card-features) ha-tile-info {
+        top: 0;
+        bottom: auto;
       }
       :host(.type-button.tile) ha-card:has(ha-state-icon[data-state="on"]) {
         background: var(--primary-color);
@@ -772,7 +815,18 @@ ________________________________________Common Base 2026 5 (Do Not Use): &common
         line-height: var(--body-line-height);
       }
       :host(.type-thermostat.tile) .container {
-        padding-bottom: 40px;
+        width: 100%;
+        height: 100%;
+        box-sizing: border-box;
+        padding: 0 0 40px !important;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      :host(.type-thermostat.tile) ha-state-control-climate-temperature {
+        width: 75%;
+        max-width: none;
+        padding: 0;
       }
       :host(.type-light.tile) #slider .light-button {
         width: 40px !important;
@@ -833,7 +887,7 @@ ________________________________________Common Base 2026 5 (Do Not Use): &common
         display: none;
       }
       :host(.type-media-control.tile) ha-card {
-        aspect-ratio: 1
+        aspect-ratio: 1;
       }
       :host(.type-media-control.tile) .no-img {
         width: 100% !important;
@@ -995,10 +1049,10 @@ ________________________________________Common Base 2026 5 (Do Not Use): &common
         align-items: self-end;
       }
       ha-markdown {
-        padding: 0 12px 16px !important;
-      }
-      ha-markdown.no-header {
         padding: 16px 12px !important;
+      }
+      .with-header ha-markdown {
+        padding: 0 12px 16px !important;
       }
     $: |
       .card-header,
@@ -1017,39 +1071,43 @@ ________________________________________Common Base 2026 5 (Do Not Use): &common
         font-weight: var(--card-title-font-weight);
         letter-spacing: 0;
       }
-    statistics-chart$ha-chart-base$: |
-      .chartLegend {
+      /* Square in Metro, rounded in Fluent. */
+      .ha-fc-day-number-today,
+      .ha-fc-row-event,
+      .ha-fc-row-event-inner {
+        border-radius: var(--ha-border-radius-sm) !important;
+      }
+    statistics-chart$ha-chart-base$: &metro-chart-legend |
+      .chart-legend {
         font-size: var(--h6-font-size);
-        text-transform: uppercase;
         font-weight: var(--h6-font-weight);
-        text-align: left !important;
-        padding-bottom: 16px;
-      }
-      .chartLegend .bullet,
-      .chartTooltip .bullet {
-        border-radius: 0px;
-        border-width: 4px;
-        height: 8px;
-        width: 8px;
-      }
-    state-history-charts$state-history-chart-line$ha-chart-base$: |
-      .chartLegend {
-        font-size: var(--h6-font-size);
         text-transform: uppercase;
-        font-weight: var(--h6-font-weight);
-        text-align: left !important;
-        padding-bottom: 16px;
       }
-      .chartLegend .bullet,
-      .chartTooltip .bullet {
-        border-radius: 0px;
-        border-width: 4px;
-        height: 8px;
-        width: 8px;
+      .chart-legend ul {
+        justify-content: flex-start !important;
       }
+      .chart-legend .label {
+        text-transform: inherit;
+      }
+      /* Square swatches, filled when shown and outlined when hidden. */
+      .chart-legend .legend-toggle ha-svg-icon {
+        --mdc-icon-size: 10px !important;
+        --icon-primary-color: transparent;
+        background: currentColor;
+      }
+      .chart-legend li.hidden .legend-toggle ha-svg-icon {
+        background: none;
+        box-shadow: inset 0 0 0 2px currentColor;
+      }
+    state-history-charts$state-history-chart-line$ha-chart-base$: *metro-chart-legend
     ha-state-control-climate-temperature$: |
       ha-big-number {
         font-weight: var(--h1-font-weight);
+      }
+    ha-tile-container$: |
+      .content:not(.vertical) {
+        align-items: var(--metro-tile-align, center);
+        padding-top: var(--metro-tile-padding-top, 0);
       }
     ha-gauge$: |
       .levels-base,
@@ -1273,21 +1331,7 @@ ________________________________________Common Base 2026 5 (Do Not Use): &common
         margin-bottom: 0;
       }
 
-    ha-more-info-info$ha-more-info-history$statistics-chart$ha-chart-base$: |
-      .chartLegend {
-        font-size: var(--h6-font-size);
-        text-transform: uppercase;
-        font-weight: var(--h6-font-weight);
-        text-align: left !important;
-        padding-bottom: 16px;
-      }
-      .chartLegend .bullet,
-      .chartTooltip .bullet {
-        border-radius: 0px;
-        border-width: 4px;
-        height: 8px;
-        width: 8px;
-      }
+    ha-more-info-info$ha-more-info-history$statistics-chart$ha-chart-base$: *metro-chart-legend
 
     ha-more-info-info$ha-more-info-state-header$: |
       .state {
