@@ -714,7 +714,7 @@ ________________________________________Common Base 2026 5 (Do Not Use): &common
         font-size: var(--h2-font-size);
       }
       :host(.type-entity.tile) hui-graph-header-footer {
-        border-bottom: 48px solid rgba(var(--rgb-accent-color), .1);
+        border-bottom: 48px solid rgba(var(--rgb-accent-color), .15);
       }
       :host(.type-sensor.tile) ha-card {
         aspect-ratio: 1;
@@ -1058,7 +1058,54 @@ ________________________________________Common Base 2026 5 (Do Not Use): &common
         stroke-width: 4 !important;
       }
       .levels-base {
-        stroke: var(--secondary-background-color) !important;
+        stroke: var(--disabled-color) !important;
+        opacity: 0.3;
+      }
+      /* Without a needle, redraws the arc as a 270 degree dial like the
+         light card. The arc keeps the half circle's length (radius 26.667)
+         so HA's value offset still lands right, then scales up 1.5x. */
+      svg.gauge:not(:has(.needle)) {
+        overflow: visible;
+        margin-bottom: 25%;
+      }
+      svg.gauge:not(:has(.needle)) .levels-base,
+      svg.gauge:not(:has(.needle)) .value {
+        d: path("M -18.856 18.856 A 26.667 26.667 0 1 1 18.856 18.856");
+        transform: scale(1.5);
+        stroke-width: 4.4 !important;
+        stroke-linecap: round;
+      }
+      {% if config.type == 'gauge' and config.needle %}
+      {% set v = states(config.entity) | float(0) %}
+      {% set lo = config.min | default(0) | float(0) %}
+      {% set hi = config.max | default(100) | float(100) %}
+      {% set f = ((v - lo) / (hi - lo)) if hi > lo else 0 %}
+      {% set f = [[f, 0] | max, 1] | min %}
+      /* With a needle: the same 270 degree track, and a dot in place of the
+         needle. HA turns the needle for a half circle, so the angle is
+         worked out here from the entity. */
+      svg.gauge {
+        overflow: visible;
+        margin-bottom: 25%;
+      }
+      .levels-base {
+        d: path("M -18.856 18.856 A 26.667 26.667 0 1 1 18.856 18.856");
+        transform: scale(1.5);
+        stroke-width: 4.4 !important;
+        stroke-linecap: round;
+      }
+      .level {
+        display: none;
+      }
+      .needle {
+        d: path("M -43.5 0 A 3.5 3.5 0 1 0 -36.5 0 A 3.5 3.5 0 1 0 -43.5 0 Z");
+        transform: rotate({{ (270 * f - 45) | round(1) }}deg) !important;
+        fill: var(--primary-text-color);
+      }
+      {% endif %}
+    hui-graph-header-footer$hui-graph-base$: |
+      .fill {
+        opacity: 0.15;
       }
       .text {
         top: 42%;
