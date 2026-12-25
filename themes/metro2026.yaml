@@ -1,40 +1,17 @@
 # =============================================================================
 # METROLOGY THEMES FOR HOME ASSISTANT (2026 EDITION)
 # =============================================================================
-# Metro and Fluent theme families for HA 2026.x, rebuilt for the frontend's
-# Web Awesome design-token system.
+# Metro and Fluent themes for Home Assistant 2026, built on its Web Awesome
+# design tokens.
 #
 # Created by Madelena Mak 2022-2026 https://mmak.es
 # https://github.com/Madelena/Metrology-for-Hass
 #
-# Requires UIX (the successor to card-mod) to restyle the built-in cards,
-# dialogs, sidebar and chrome. Every theme below sets uix-theme to its own
-# name, and the styling lives in the UIX OVERRIDES section. Its shadow-DOM
-# paths were read off a live HA 2026.7 frontend, because the 2026.6 chrome
-# rewrite removed app-header, app-toolbar, ha-tabs, state-card-display and
-# paper-icon-item. Without UIX the colours, fonts and layout variables still
-# apply, and the restyled components fall back to stock.
+# Needs UIX to restyle cards, dialogs and the sidebar. Without it, the
+# colours and fonts still apply.
 #
-# Not yet verified on a live view (search for TODO and FIXME): the gauge,
-# area, picture-entity, glance and weather-forecast card rules, the controls
-# in the rewritten light, switch, climate, cover and media player dialogs,
-# and the ha-attributes path in more-info.
-#
-# Sibling file: themes/metro.yaml is the previous edition, styled with
-# card-mod. Both files can be installed at once: every theme name here ends
-# in "2026", so they coexist in the picker.
-#
-# What changed versus metro.yaml, and why:
-#  1. Each colour family now ships a --ha-color-primary-05..95 ramp. The
-#     frontend derives --primary-color FROM --ha-color-primary-40, and every
-#     Web Awesome component reads the ramp through --wa-color-brand-*. Setting
-#     only --primary-color repaints the legacy half of the UI and leaves the
-#     migrated half HA blue.
-#  2. --ha-font-family-heading is set. It defaults to --ha-font-family-body,
-#     so the Display optical size never reached headings before.
-#  3. Dead variables removed: --paper-font-*, --paper-slider-*, --switch-*,
-#     --paper-toggle-button-*, --mdc-radio-unchecked-color. These have zero
-#     references left in the frontend.
+# Installs beside themes/metro.yaml, the card-mod edition: every theme name
+# here ends in "2026".
 #
 # To add your own colour, copy the Metro Slate block at the end of this file.
 
@@ -51,15 +28,8 @@ ________________________________________Common Base 2026 (Do Not Use): &common-c
   # ===========================================================================
   # TYPOGRAPHY
   # ===========================================================================
-  # Segoe UI Variable ships two optical sizes: Text for body copy, Display for
-  # headings. The frontend reads --ha-font-family-body and
-  # --ha-font-family-heading; --ha-font-family-heading falls back to the body
-  # face when unset, which is why headings used to render in Text.
-  #
-  # The --paper-font-* family and most of --mdc-typography-* were dropped in
-  # the Web Awesome migration. The two --mdc-typography-*-font-family keys
-  # below are the survivors, and they now act as an override layer above
-  # --ha-font-family-body rather than as the base.
+  # Segoe UI Variable Text for body copy, Display for headings.
+  # The --mdc-typography-*-font-family keys still override the body font.
 
   font-stack: "Segoe UI Variable Static Text, SegoeUIVariable, Segoe UI, SegoeUI, -apple-system, BlinkMacSystemFont, system-ui, sans-serif"
   display-font-stack: "Segoe UI Variable Static Display, SegoeUIVariable, Segoe UI, SegoeUI, -apple-system, BlinkMacSystemFont, system-ui, sans-serif"
@@ -75,10 +45,8 @@ ________________________________________Common Base 2026 (Do Not Use): &common-c
   # ---------------------------------------------------------------------------
   # TYPE SCALE
   # ---------------------------------------------------------------------------
-  # The html root is 14px, so 1rem = 14px and this scale is unchanged from
-  # metro.yaml. Roughly 200 references across ui/ read these directly through
-  # card_mod blocks, which UIX still honours, so the names are load-bearing
-  # and must not be renamed.
+  # 1rem is 14px. Dashboards read these names through card_mod, so don't
+  # rename them.
 
   # Body at 14px = 10.5pt = 1rem
   body-font-size: 1rem
@@ -137,10 +105,8 @@ ________________________________________Common Base 2026 (Do Not Use): &common-c
   # ===========================================================================
   # TEXT COLOURS
   # ===========================================================================
-  # --ha-color-text-* are the tokens Web Awesome reads. --wa-color-text-quiet
-  # resolves to --ha-color-text-secondary rather than --secondary-text-color,
-  # so the pair must be kept in step or quiet text drifts off-palette. Actual
-  # values are set per mode further down.
+  # Web Awesome reads --ha-color-text-*, so keep them in step with the
+  # legacy pair. Values are set per mode below.
 
   text-primary-color: var(--primary-text-color)
   accent-text-color: "rgb(255,255,255)"
@@ -189,8 +155,7 @@ ________________________________________Common Base 2026 (Do Not Use): &common-c
   mdc-theme-primary: var(--accent-color)
   mdc-theme-on-primary: var(--accent-text-color)
 
-  # Brand the focus ring, which Web Awesome pulls from --ha-color-focus and
-  # which otherwise stays a neutral grey on every migrated control.
+  # Brands the focus ring, which stays grey on Web Awesome controls otherwise.
   ha-color-focus: var(--accent-color)
 
   # Borders
@@ -275,19 +240,10 @@ ________________________________________Common Base 2026 (Do Not Use): &common-c
   # ---------------------------------------------------------------------------
   # SWITCHES, CHECKBOXES AND RADIOS
   # ---------------------------------------------------------------------------
-  # ha-switch and ha-checkbox moved to Web Awesome in 2026.5 and ha-radio in
-  # 2026.6, dropping every --switch-*, --paper-toggle-button-* and
-  # --mdc-radio-* token metro.yaml used to set.
+  # Web Awesome fills the whole track, so the checked track takes the brand
+  # colour and the thumb stays light.
   #
-  # The track semantics changed with the rewrite: MDC drew a thin translucent
-  # bar behind the thumb, whereas Web Awesome fills the whole pill. The old
-  # theme painted the checked track with --primary-text-color, which reads as
-  # a near-white pill under the new model, so the mapping below inverts to the
-  # conventional colour-on-track and light-thumb arrangement instead of
-  # translating the old keys literally.
-  #
-  # No --ha-switch-border-radius token exists, so switches stay pill-shaped
-  # even in the Metro variants. Squaring them off needs a UIX block.
+  # Switches stay pill-shaped even in Metro: there's no border radius token.
 
   ha-switch-checked-background-color: var(--primary-color)
   ha-switch-checked-background-color-hover: rgb(var(--rgb-primary-color-lighter))
@@ -546,10 +502,8 @@ ________________________________________Common Base 2026 3 (Do Not Use):
       mush-control-border-radius: 0px
       mdc-shape-small: 0
 
-      # Web Awesome sizes its panels from --ha-border-radius-3xl, so the whole
-      # scale has to go square or migrated surfaces round off at 24px while
-      # every ha-card around them stays sharp. Circle is left alone because
-      # avatars and status dots depend on it.
+      # Squares the whole scale so Web Awesome panels match the cards.
+      # Circle stays round for avatars and status dots.
       ha-border-radius-sm: 0
       ha-border-radius-md: 0
       ha-border-radius-lg: 0
@@ -616,8 +570,7 @@ ________________________________________Common Base 2026 4 (Do Not Use):
       mush-control-border-radius: 4px
       mdc-shape-small: 4px
 
-      # Fluent's corner rounding tops out around 8px, well below the 24px to
-      # 36px the stock scale climbs to.
+      # Fluent rounding tops out around 8px.
       ha-border-radius-sm: "4px"
       ha-border-radius-md: "4px"
       ha-border-radius-lg: "6px"
@@ -664,23 +617,11 @@ ________________________________________Common Base 2026 4 (Do Not Use):
 
 # UIX OVERRIDES
 
-# Restyles the built-in cards, dialogs and chrome toward the Metrology
-# designs, since the stock components will not change to suit them.
+# Restyles built-in cards, rows, dialogs and chrome through UIX. Each theme
+# points uix-theme at itself.
 #
-# UIX looks up themes[<uix-theme>] and reads, in order, "uix-<type>-yaml",
-# "card-mod-<type>-yaml", "uix-<type>", "card-mod-<type>". First match wins
-# outright, so a type must never carry both spellings: the uix-* key shadows
-# the card-mod-* one rather than merging with it. The -yaml forms take a
-# nested path -> CSS mapping, the bare forms one CSS string applied at ".".
-#
-# Types used below: card, row, glance, more-info, root, sidebar. UIX also
-# patches types card-mod never had, among them section, grid-section,
-# section-background, picture-element, footer and card-feature.
-#
-# Paths are shadow-DOM chains where "$" descends into a shadow root and "."
-# means the host element itself. Every chain below was read off a live 2026.7
-# DOM rather than carried over on faith, because the 2026.6 chrome rewrite
-# renamed or re-nested most of them.
+# A type takes uix-* or card-mod-* keys, never both: the first match wins.
+# In paths, "$" enters a shadow root and "." is the host element.
 
 ________________________________________Common Base 2026 5 (Do Not Use): &common-uix-mods
 
@@ -688,9 +629,7 @@ ________________________________________Common Base 2026 5 (Do Not Use): &common
   # ---------------------------------------------------------------------------
   # ENTITY ROWS
   # ---------------------------------------------------------------------------
-  # Unchanged from metro.yaml. hui-generic-entity-row and its .info, .secondary
-  # and .state children all survived the migration intact, and this block backs
-  # 84 entities cards plus 80 custom rows across ui/.
+  # Same as metro.yaml.
 
   uix-row-yaml: |
     .: |
@@ -730,12 +669,10 @@ ________________________________________Common Base 2026 5 (Do Not Use): &common
   # ---------------------------------------------------------------------------
   # CARDS
   # ---------------------------------------------------------------------------
-  # Ported from metro.yaml unchanged. ha-card still carries its type-* class,
-  # confirmed live, so every .type-* rule here still selects.
+  # Same as metro.yaml.
   #
-  # TODO: the .type-gauge, .type-area, .type-picture-entity, .type-glance and
-  # .type-weather-forecast rules were not observed on a live view during the
-  # audit, only reasoned about. Verify them on Environment and Machines.
+  # TODO: Check the gauge, area, picture-entity, glance and weather-forecast
+  # rules on a live view.
 
   uix-card-yaml: |
     .: |
@@ -1167,9 +1104,7 @@ ________________________________________Common Base 2026 5 (Do Not Use): &common
   # ---------------------------------------------------------------------------
   # GLANCE CARDS
   # ---------------------------------------------------------------------------
-  # Restored verbatim from metro.yaml. "glance" is a real UIX type, so this
-  # block does fire and belongs on its own rather than folded into
-  # uix-card-yaml under an ha-card.type-glance scope.
+  # Same as metro.yaml. Glance is its own UIX type, so it stays separate.
 
   uix-glance-yaml: |
     .: |
@@ -1194,39 +1129,14 @@ ________________________________________Common Base 2026 5 (Do Not Use): &common
   # ---------------------------------------------------------------------------
   # MORE-INFO DIALOGS
   # ---------------------------------------------------------------------------
-  # The dialog now forks by domain, so this block does too.
+  # Styled after the Sensor Example in the README.
   #
-  #  - Default domains (sensor, binary_sensor, update, person) still render the
-  #    classic state-card-display / state-info stack. Those elements survived,
-  #    but 2026 inserted a state-card-content wrapper between them and
-  #    ha-more-info-info, which is what silently broke the old paths: the
-  #    elements were still there, the chain had simply grown a level.
-  #  - Lights and the other rewritten domains render ha-more-info-state-header
-  #    over hui-tile-card instead, with .last-changed in place of .time-ago.
+  # Sensors, binary sensors, updates and people use the classic state card
+  # stack. Lights and the other rewritten domains use a state header over a
+  # tile card.
   #
-  # The shell also moved: ha-header-bar became ha-dialog-header and the MDC
-  # surface became a Web Awesome wa-dialog, both now behind "$ ha-dialog $".
-  #
-  # Design target is the Sensor Example in the project README: a small
-  # uppercase title, a large thin left-aligned value, a tiny uppercase
-  # timestamp, and an accent glow around a flat sharp-cornered surface.
-  #
-  # Two path shapes appear below, and the difference is not cosmetic. UIX
-  # roots more-info styling at the ha-adaptive-dialog element itself, so:
-  #  - Shell paths open with a bare "$" to cross into that element's own
-  #    shadow root. Naming ha-adaptive-dialog as a step matches nothing,
-  #    because the traversal already starts there.
-  #  - Content paths open with an element name, since ha-more-info-info is
-  #    slotted light-DOM content of that same element.
-  # Verified on the running 2026.7.2 frontend with uix_style_path().
-  #
-  # This block was inert under card-mod from HA 2026.3 on, which is why the
-  # shell paths were wrong for so long: card-mod's hook ran
-  # ha-more-info-dialog.shadowRoot.querySelector("ha-dialog"), which went null
-  # once ha-adaptive-dialog was interposed, so it never acquired a root and
-  # never evaluated a path to fail visibly. See card-mod issue #595, closed as
-  # stale rather than fixed. UIX queries ha-adaptive-dialog first, so the block
-  # needed re-rooting rather than a rewrite.
+  # Shell paths start with "$" because UIX starts inside ha-adaptive-dialog.
+  # Content paths start with ha-more-info-info, its slotted content.
 
   uix-more-info-yaml: |
     "$ ha-dialog $ ha-dialog-header $": |
@@ -1245,15 +1155,9 @@ ________________________________________Common Base 2026 5 (Do Not Use): &common
         text-transform: uppercase;
         font-size: var(--ha-font-size-s);
       }
-    # The blur belongs on ::backdrop, not on .dialog. Web Awesome renders the
-    # surface as a native top-layer <dialog>, where backdrop-filter samples the
-    # top layer rather than the page: it paints nothing and still forces a
-    # full-scene snapshot, expensive enough to stall getComputedStyle on this
-    # element for over 30 seconds. The ::backdrop pseudo-element is the layer
-    # that actually sits over the page, so the blur lands there and is cheap.
-    # brightness(0.68) is Web Awesome's own scrim value, repeated because a
-    # filter list replaces rather than merges, and !important is needed to beat
-    # the wa-dialog default.
+    # Blurs ::backdrop, not .dialog: on a native <dialog>, backdrop-filter
+    # paints nothing and can stall the page for 30 seconds.
+    # brightness(0.68) repeats Web Awesome's scrim, since filters replace.
     "$ ha-dialog $ wa-dialog $": |
       .dialog {
         background-color: rgba(var(--rgb-mdc-theme-surface), .5) !important;
@@ -1352,25 +1256,18 @@ ________________________________________Common Base 2026 5 (Do Not Use): &common
         justify-content: flex-start !important;
       }
 
-  # TODO: the rewritten domains (light, switch, climate, cover, media_player)
-  # now compose hui-tile-card and hui-card-features inside the dialog rather
-  # than the classic stack. The header rule above reaches their hero value,
-  # but the controls beneath it are unstyled and want a pass with eyes on a
-  # live light dialog.
+  # TODO: Style the controls in the light, switch, climate, cover and media
+  # player dialogs. Only their header is styled.
   #
-  # FIXME: the ha-attributes chain above is inferred from the 2022 layout. The
-  # audit sensor exposed no extra attributes, so ha-attributes never rendered
-  # and the path is unconfirmed. Open an entity that has attributes and check
-  # before trusting it.
+  # FIXME: The ha-attributes path is a guess. Check it on an entity that has
+  # attributes.
 
 
   # ---------------------------------------------------------------------------
   # ROOT CHROME
   # ---------------------------------------------------------------------------
-  # 2026.6 deleted ha-app-layout, app-header, app-toolbar and ha-tabs. The view
-  # switcher is now ha-tab-group with ha-tab-group-tab children, sitting
-  # directly in hui-root's shadow root, and the active tab marks itself with
-  # the "active" attribute rather than an .iron-selected wrapper class.
+  # The view tabs are ha-tab-group-tab in hui-root's shadow root, and the
+  # current one has an "active" attribute.
 
   uix-root-yaml: |
     .: |
@@ -1391,8 +1288,7 @@ ________________________________________Common Base 2026 5 (Do Not Use): &common
   # ---------------------------------------------------------------------------
   # SIDEBAR
   # ---------------------------------------------------------------------------
-  # paper-icon-item became ha-list-item-button and .iron-selected became a
-  # plain .selected class on the item itself.
+  # Items are ha-list-item-button, and the current one has .selected.
 
   uix-sidebar: |
     .menu .title {
@@ -1416,17 +1312,10 @@ ________________________________________Common Base 2026 5 (Do Not Use): &common
 # So happy that YAML Anchors work so I don't need to duplicate code a billion times.
 # It's relatively easy to create your own theme. You just need to provide the colors.
 
-# Each family carries a --ha-color-primary-05..95 ramp alongside the legacy
-# primary/accent pair. The ramp is generated by the same OKLCH curve the
-# frontend runs in src/common/color/palette.ts (generateColorPalette), with
-# the family colour landing on step 50. That matches what Home Assistant does
-# for its own default theme when a colour is picked in the profile UI, where
-# --primary-color is set to the picked colour while loud fills resolve to the
-# darker step 40. Custom YAML themes never reach that code path, which is why
-# the ramp has to be written out by hand here.
-#
-# Steps are mode-independent by design: the frontend's dark mode remaps the
-# semantic layer onto the low end of the same ramp rather than swapping ramps.
+# Each colour needs a --ha-color-primary-05..95 ramp as well as the primary
+# and accent pair, or Web Awesome controls stay HA blue. The family colour
+# is step 50, and the steps follow the frontend's OKLCH curve
+# (generateColorPalette in src/common/color/palette.ts).
 
 
 Metro Red 2026: &metro-red
@@ -1700,9 +1589,8 @@ Fluent Purple 2026:
 
 
 # Use the following as the template for your custom color theme.
-# Generate the eleven ramp steps with the OKLCH curve described above, or
-# temporarily pick your colour in the profile UI under the default theme and
-# read the computed --ha-color-primary-* values out of devtools.
+# To get the ramp, pick your colour in your profile under the default theme
+# and copy the --ha-color-primary-* values from devtools.
 
 Metro Slate 2026: &metro-slate
   <<: *common-uix-mods
