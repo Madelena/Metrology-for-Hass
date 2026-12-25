@@ -8,12 +8,12 @@
 # https://github.com/Madelena/Metrology-for-Hass
 #
 # Needs UIX to restyle cards, dialogs and the sidebar. Without it, the
-# colours and fonts still apply.
+# colors and fonts still apply.
 #
 # Replaces the card-mod edition. The theme names are unchanged, so a
 # selected theme carries over.
 #
-# To add your own colour, copy the Metro Slate block at the end of this file.
+# To add your own color, copy the Metro Slate block at the end of this file.
 
 
 ############################################
@@ -77,7 +77,7 @@ ________________________________________Common Base (Do Not Use): &common-colors
   h6-font-weight: 400
 
 
-  # Still honoured by ha-card, which otherwise falls back to --ha-font-size-2xl.
+  # Still honored by ha-card, which otherwise falls back to --ha-font-size-2xl.
   ha-card-header-font-size: var(--card-title-font-size)
 
 
@@ -91,7 +91,7 @@ ________________________________________Common Base (Do Not Use): &common-colors
 
 
   # ===========================================================================
-  # TEXT COLOURS
+  # TEXT Colors
   # ===========================================================================
   # Web Awesome reads --ha-color-text-*, so keep them in step with the
   # legacy pair. Values are set per mode below.
@@ -102,7 +102,7 @@ ________________________________________Common Base (Do Not Use): &common-colors
 
 
   # ===========================================================================
-  # MAIN INTERFACE COLOURS
+  # MAIN INTERFACE Colors
   # ===========================================================================
 
   divider-color: transparent
@@ -137,7 +137,7 @@ ________________________________________Common Base (Do Not Use): &common-colors
   mdc-theme-primary: var(--accent-color)
   mdc-theme-on-primary: var(--accent-text-color)
 
-  # Brands the focus ring, which stays grey on Web Awesome controls otherwise.
+  # Brands the focus ring, which stays gray on Web Awesome controls otherwise.
   ha-color-focus: var(--accent-color)
 
   # Borders
@@ -191,9 +191,9 @@ ________________________________________Common Base (Do Not Use): &common-colors
 
 
   # ===========================================================================
-  # COLOUR RESET
+  # Color RESET
   # ===========================================================================
-  # Map all the colours to the defaults above.
+  # Map all the colors to the defaults above.
 
   # Icons
   state-icon-color: var(--primary-text-color)
@@ -220,7 +220,7 @@ ________________________________________Common Base (Do Not Use): &common-colors
   # SWITCHES, CHECKBOXES AND RADIOS
   # ---------------------------------------------------------------------------
   # Web Awesome fills the whole track, so the checked track takes the brand
-  # colour and the thumb stays light.
+  # color and the thumb stays light.
   #
   # Switches stay pill-shaped even in Metro: there's no border radius token.
 
@@ -317,7 +317,7 @@ ________________________________________Common Base (Do Not Use): &common-colors
 
 
   # ===========================================================================
-  # ENTITY STATE COLOURS
+  # ENTITY STATE Colors
   # ===========================================================================
 
   state-active-color: var(--accent-color)
@@ -672,7 +672,7 @@ ________________________________________Common Base 5 (Do Not Use): &common-uix-
         box-sizing: border-box;
       }
       /* Tile card as a Live Tile, only in the vertical layout: icon
-         centred in its circle, name and state bottom-left. With
+         centered in its circle, name and state bottom-left. With
          features, the name moves to the top so they don't overlap. */
       /* Metro squares off pills, but the Tile icon and its badge stay
          circles. */
@@ -843,7 +843,7 @@ ________________________________________Common Base 5 (Do Not Use): &common-uix-
         position: absolute;
         right: 12px;
       }
-      /* The dial is centred on the card. All four dials (light, thermostat,
+      /* The dial is centered on the card. All four dials (light, thermostat,
          humidifier, gauge) are 75% of the card wide. */
       :host(.type-light.tile) #controls {
         width: 100%;
@@ -866,7 +866,7 @@ ________________________________________Common Base 5 (Do Not Use): &common-uix-
         margin: 0;
         line-height: var(--body-line-height);
       }
-      /* The dial is centred on the card. */
+      /* The dial is centered on the card. */
       :host(.type-thermostat.tile) .container,
       :host(.type-humidifier.tile) .container {
         width: 100%;
@@ -901,8 +901,8 @@ ________________________________________Common Base 5 (Do Not Use): &common-uix-
       :host(.type-gauge.tile) ha-card {
         position: relative;
       }
-      /* The dial's centre is the centre of a square gauge box, so centring
-         the box on the card centres the dial. */
+      /* The dial's center is the center of a square gauge box, so centring
+         the box on the card centers the dial. */
       :host(.type-gauge.tile) .gauge-container {
         position: absolute;
         inset: 0;
@@ -1000,7 +1000,7 @@ ________________________________________Common Base 5 (Do Not Use): &common-uix-
       :host(.type-media-control.tile) .icon-name ha-state-icon {
         padding-right: 0;
       }
-      /* Album art fills the tile, centred, with no colour gradient over it. */
+      /* Album art fills the tile, centered, with no color gradient over it. */
       :host(.type-media-control.tile) .image {
         left: 0;
         right: 0;
@@ -1080,7 +1080,7 @@ ________________________________________Common Base 5 (Do Not Use): &common-uix-
         text-overflow: ellipsis;
       }
       /* Square: laid out like the live_tile button-card template, with the
-         condition icon and temperature centred, the condition bottom-left
+         condition icon and temperature centered, the condition bottom-left
          and the attribute bottom-right. */
       :host(.type-weather-forecast.tile:not(.wide)) .content {
         grid-template-columns: 1fr auto auto 1fr;
@@ -1108,7 +1108,7 @@ ________________________________________Common Base 5 (Do Not Use): &common-uix-
         line-height: normal;
       }
       /* The labels overlay the bottom of the one row, so the icon and
-         temperature stay centred on the whole tile. */
+         temperature stay centered on the whole tile. */
       :host(.type-weather-forecast.tile:not(.wide)) .name-state .state,
       :host(.type-weather-forecast.tile:not(.wide)) .attribute {
         grid-area: 1 / 1 / 2 / 5;
@@ -1316,7 +1316,7 @@ ________________________________________Common Base 5 (Do Not Use): &common-uix-
       .levels-base {
         stroke: var(--slider-track-color) !important;
       }
-      /* Gauge tiles set these variables to centre the value in the dial. */
+      /* Gauge tiles set these variables to center the value in the dial. */
       .text {
         top: var(--metro-gauge-text-top, 42%);
         bottom: var(--metro-gauge-text-bottom, 10%) !important;
@@ -1574,7 +1574,7 @@ ________________________________________Common Base 5 (Do Not Use): &common-uix-
 
   # Only sensor-style dialogs (state-card-display) get the big left-aligned
   # state. Light, switch, climate, cover and other control dialogs keep HA's
-  # centred layout on purpose.
+  # centered layout on purpose.
 
 
   # ---------------------------------------------------------------------------
@@ -1649,8 +1649,8 @@ ________________________________________Common Base 5 (Do Not Use): &common-uix-
 # So happy that YAML Anchors work so I don't need to duplicate code a billion times.
 # It's relatively easy to create your own theme. You just need to provide the colors.
 
-# Each colour needs a --ha-color-primary-05..95 ramp as well as the primary
-# and accent pair, or Web Awesome controls stay HA blue. The family colour
+# Each color needs a --ha-color-primary-05..95 ramp as well as the primary
+# and accent pair, or Web Awesome controls stay HA blue. The family color
 # is step 50, and the steps follow the frontend's OKLCH curve
 # (generateColorPalette in src/common/color/palette.ts).
 
@@ -1674,7 +1674,7 @@ Metro Red: &metro-red
   ha-color-primary-30: "#76001d"
   ha-color-primary-40: "#9c0036"
   ha-color-primary-50: "#c30052"
-  # First history and statistics line. Charts read a literal colour, not var().
+  # First history and statistics line. Charts read a literal color, not var().
   graph-color-1: "#c30052"
   ha-color-primary-60: "#dd5074"
   ha-color-primary-70: "#f47f98"
@@ -1728,7 +1728,7 @@ Metro Blue: &metro-blue
   ha-color-primary-30: "#003388"
   ha-color-primary-40: "#0055af"
   ha-color-primary-50: "#0078d7"
-  # First history and statistics line. Charts read a literal colour, not var().
+  # First history and statistics line. Charts read a literal color, not var().
   graph-color-1: "#0078d7"
   ha-color-primary-60: "#4a97e9"
   ha-color-primary-70: "#78b6fa"
@@ -1782,7 +1782,7 @@ Metro Green: &metro-green
   ha-color-primary-30: "#006d0f"
   ha-color-primary-40: "#009b3e"
   ha-color-primary-50: "#00cb6a"
-  # First history and statistics line. Charts read a literal colour, not var().
+  # First history and statistics line. Charts read a literal color, not var().
   graph-color-1: "#00cb6a"
   ha-color-primary-60: "#5bda87"
   ha-color-primary-70: "#87e8a4"
@@ -1836,7 +1836,7 @@ Metro Orange: &metro-orange
   ha-color-primary-30: "#962f00"
   ha-color-primary-40: "#ca5d00"
   ha-color-primary-50: "#ff8c00"
-  # First history and statistics line. Charts read a literal colour, not var().
+  # First history and statistics line. Charts read a literal color, not var().
   graph-color-1: "#ff8c00"
   ha-color-primary-60: "#ffa552"
   ha-color-primary-70: "#ffbd7d"
@@ -1890,7 +1890,7 @@ Metro Purple: &metro-purple
   ha-color-primary-30: "#3c0089"
   ha-color-primary-40: "#5200aa"
   ha-color-primary-50: "#6a00cb"
-  # First history and statistics line. Charts read a literal colour, not var().
+  # First history and statistics line. Charts read a literal color, not var().
   graph-color-1: "#6a00cb"
   ha-color-primary-60: "#8852e3"
   ha-color-primary-70: "#a883f9"
@@ -1926,7 +1926,7 @@ Fluent Purple:
 
 
 # Use the following as the template for your custom color theme.
-# To get the ramp, pick your colour in your profile under the default theme
+# To get the ramp, pick your color in your profile under the default theme
 # and copy the --ha-color-primary-* values from devtools.
 
 Metro Slate: &metro-slate
@@ -1948,7 +1948,7 @@ Metro Slate: &metro-slate
   ha-color-primary-30: "#202935"
   ha-color-primary-40: "#37414e"
   ha-color-primary-50: "#4f5a68"
-  # First history and statistics line. Charts read a literal colour, not var().
+  # First history and statistics line. Charts read a literal color, not var().
   graph-color-1: "#4f5a68"
   ha-color-primary-60: "#727c89"
   ha-color-primary-70: "#97a0ab"

@@ -65,7 +65,7 @@ Revamp your More Info cards and various system UI screens to look extra clean an
 
 ### What's New in 3.0
 
-- **Rebuilt for Home Assistant 2026.** Colours come from full colour ramps, so every part of the new frontend picks up your theme colour instead of the default blue.
+- **Rebuilt for Home Assistant 2026.** Colors come from full color ramps, so every part of the new frontend picks up your theme color instead of the default blue.
 - **UIX instead of card-mod.** Cards, more-info dialogs, the sidebar and the top bar are restyled through UIX, the successor to card-mod.
 - **Live Tiles from built-in cards.** Add one class to a Button, Entity, Sensor, Light, Thermostat, Humidifier, Gauge, Media Control, Weather Forecast or Tile card and it becomes a Live Tile. No button-card templates needed. See [Live Tiles from Built-in Cards](#live-tiles-from-built-in-cards).
 - **Square tiles in Sections views.** Live Tiles stay square at any width, and section columns are a little narrower so tiles stay tile sized.
@@ -90,7 +90,7 @@ These screenshots show the previous edition.
 #### Requirements
 
 - Home Assistant 2026.6 or later.
-- [UIX](https://uix.lf.technology), to restyle cards, dialogs and the sidebar and to make Live Tiles. Install it from the Marketplace. Without UIX, the colours and fonts still apply, but cards and dialogs keep their stock look.
+- [UIX](https://uix.lf.technology), to restyle cards, dialogs and the sidebar and to make Live Tiles. Install it from the Marketplace. Without UIX, the colors and fonts still apply, but cards and dialogs keep their stock look.
 
 #### Install from the Marketplace
 
@@ -157,9 +157,9 @@ These cards support it:
 | --- | --- |
 | Button, Light, Media Control | Name bottom-left, large icon or dial. Media buttons sit just above the name. |
 | Entity, Sensor | Big number top-left, name bottom-left, icon bottom-right. Sensor graphs sit over an accent band. |
-| Thermostat, Humidifier, Gauge | A dial centred on the card, with the value in the middle. |
-| Weather Forecast | Condition icon and temperature centred, condition bottom-left. |
-| Tile | Icon centred, name and state bottom-left. Only with `vertical: true`. |
+| Thermostat, Humidifier, Gauge | A dial centered on the card, with the value in the middle. |
+| Weather Forecast | Condition icon and temperature centered, condition bottom-left. |
+| Tile | Icon centered, name and state bottom-left. Only with `vertical: true`. |
 
 Add `wide` for a 2:1 tile: `class: tile wide`. On a Weather Forecast card, `wide` instead gives a bigger square tile with the forecast across it.
 
