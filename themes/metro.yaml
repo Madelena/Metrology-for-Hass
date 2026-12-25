@@ -966,6 +966,31 @@ ________________________________________Common Base 5 (Do Not Use): &common-uix-
       :host(.type-media-control.tile) .icon-name ha-state-icon {
         padding-right: 0;
       }
+      /* Album art fills the tile, centred, with no colour gradient over it. */
+      :host(.type-media-control.tile) .image {
+        left: 0;
+        right: 0;
+        width: 100% !important;
+        background-position: center !important;
+      }
+      :host(.type-media-control.tile) .color-gradient {
+        display: none;
+      }
+      /* Progress is a flat 4px bar along the bottom edge. */
+      :host(.type-media-control.tile) ha-slider {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        width: auto;
+        min-width: 0;
+        margin: 0;
+        --track-size: 4px !important;
+      }
+      :host(.type-media-control.tile) ha-slider::part(track),
+      :host(.type-media-control.tile) ha-slider::part(indicator) {
+        border-radius: 0;
+      }
       :host(.type-weather-forecast.tile) ha-card {
         aspect-ratio: 1;
         position: relative;
