@@ -8,6 +8,8 @@ Metrology is a practical series of app customizations and redesigns aimed at bri
 
 Here is a collection of themes, tweaks, and template buttons to make your Home Assistant look bold, modern, and clean.
 
+**Version 3.0 is the 2026 Edition**, rebuilt for the Home Assistant 2026 frontend. It restyles the built-in cards and dialogs with [UIX](https://uix.lf.technology) instead of card-mod, and it can turn built-in cards into Live Tiles. See [What's New in the 2026 Edition](#whats-new-in-the-2026-edition).
+
 **Discuss this theme on [Home Assistant Community](https://community.home-assistant.io/t/metrology-metro-fluent-windows-themes-for-home-assistant/419530) or [Reddit](https://www.reddit.com/r/homeassistant/comments/ui1uga/theme_metrology_metro_fluent_windows_themes_for/).**
 
 To check out what this theme is capable of, check out my [Home Assistant config](https://github.com/Madelena/hass-config-public).
@@ -19,8 +21,11 @@ To check out what this theme is capable of, check out my [Home Assistant config]
 ## Table of Contents
 
 - [Metro Theme](#metro--fluent-themes)
+  - [What's New in the 2026 Edition](#whats-new-in-the-2026-edition)
   - [Screenshots](#screenshots)
   - [How to Install the Theme](#how-to-install-the-theme)
+  - [Upgrading from the card-mod Edition](#upgrading-from-the-card-mod-edition)
+- [Live Tiles from Built-in Cards](#live-tiles-from-built-in-cards)
 - [Live Tile Templates](#live-tile-templates)
 - [Credits](#credits)
 
@@ -58,7 +63,18 @@ Revamp your More Info cards and various system UI screens to look extra clean an
   </tr>
 </table>
 
+### What's New in the 2026 Edition
+
+- **Rebuilt for Home Assistant 2026.** Colours come from full colour ramps, so every part of the new frontend picks up your theme colour instead of the default blue.
+- **UIX instead of card-mod.** Cards, more-info dialogs, the sidebar and the top bar are restyled through UIX, the successor to card-mod.
+- **Live Tiles from built-in cards.** Add one class to a Button, Entity, Sensor, Light, Thermostat, Humidifier, Gauge, Media Control, Weather Forecast or Tile card and it becomes a Live Tile. No button-card templates needed. See [Live Tiles from Built-in Cards](#live-tiles-from-built-in-cards).
+- **Square tiles in Sections views.** Live Tiles stay square at any width, and section columns are a little narrower so tiles stay tile sized.
+- **Display font for headings.** Headings use Segoe UI Variable Display, and body text uses Segoe UI Variable Text.
+- **Polished details.** Chart legends with square swatches, square badges and calendar events in Metro, dials that share one look across the Light, Thermostat, Humidifier and Gauge cards, and big numbers in the Entities card.
+
 ### Screenshots
+
+These screenshots show the previous edition.
 
 |   |   |   |   |
 |--- | --- | ---| ---|
@@ -71,12 +87,22 @@ Revamp your More Info cards and various system UI screens to look extra clean an
 
 ### How to Install the Theme
 
-If you have HACS, you probably already know what you are doing. You can search for this theme and install it there. If you don't have HACS, here are the steps:
+#### Requirements
 
-#### Prerequisites
+- Home Assistant 2026.6 or later.
+- [UIX](https://uix.lf.technology), to restyle cards, dialogs and the sidebar and to make Live Tiles. Install it from the Marketplace. Without UIX, the colours and fonts still apply, but cards and dialogs keep their stock look.
 
-- Some way to upload files to your HA server, e.g. Visual Studio Code or Samba add-ons
-- card-mod
+#### Install from the Marketplace
+
+1. In Home Assistant, go to Settings -> Marketplace and search for Metrology.
+2. Install it, then follow steps 5 to 7 below to pick a theme.
+3. For Segoe UI on devices that aren't running Windows, also follow step 4 below. The Marketplace installs only the theme file, not the fonts.
+
+On Home Assistant versions before 2026.11, the Marketplace is HACS. The steps are the same.
+
+#### Install by Hand
+
+You need some way to upload files to your HA server, e.g. the Visual Studio Code or Samba add-ons.
 
 #### Installation
 
@@ -98,7 +124,7 @@ If you have HACS, you probably already know what you are doing. You can search f
           - url: /local/style.css
             type: css
     ```
-5. Restart Home Assistant to apply the changes. Once restarted, go to your Profile page, which is the button where your avatar is at the bottom left.
+5. Restart Home Assistant to apply the changes, or, if `frontend` was already set up, reload themes from Developer Tools -> YAML. Then go to your Profile page, which is the button where your avatar is at the bottom left.
 
 ![Installation Instructions](https://user-images.githubusercontent.com/4341881/177691334-56654b34-b594-4f60-a606-f56ea1591397.png)
 
@@ -106,6 +132,52 @@ If you have HACS, you probably already know what you are doing. You can search f
 7. Pick Auto, Light, or Dark Mode for the theme.
 
 Segoe UI font is optional if you are already using Windows. If you are not using Home Assistant, you can download the fonts [here](https://docs.microsoft.com/en-us/windows/apps/design/downloads/#fonts) and upload them along with style.css to your /config/www folder.
+
+### Upgrading from the card-mod Edition
+
+The 2026 Edition replaces `metro.yaml` and keeps the same theme names, so your selected theme carries over. You no longer need card-mod for this theme. Install UIX instead.
+
+If you tried an early 2026 build whose theme names ended in "2026", pick your theme again on your Profile page. Home Assistant falls back to its stock look when a selected theme no longer exists.
+
+## Live Tiles from Built-in Cards
+
+Give a built-in card the `tile` class with UIX to turn it into a Live Tile:
+
+```yaml
+type: sensor
+entity: sensor.living_room_temperature
+graph: line
+uix:
+  class: tile
+```
+
+These cards support it:
+
+| Card | Live Tile layout |
+| --- | --- |
+| Button, Light, Media Control | Name bottom-left, large icon or dial. Media buttons sit just above the name. |
+| Entity, Sensor | Big number top-left, name bottom-left, icon bottom-right. Sensor graphs sit over an accent band. |
+| Thermostat, Humidifier, Gauge | A dial centred on the card, with the value in the middle. |
+| Weather Forecast | Condition icon and temperature centred, condition bottom-left. |
+| Tile | Icon centred, name and state bottom-left. Only with `vertical: true`. |
+
+Add `wide` for a 2:1 tile: `class: tile wide`. On a Weather Forecast card, `wide` instead gives a bigger square tile with the forecast across it.
+
+### Sizes in Sections views
+
+A Live Tile is as tall as three columns are wide per row, so 3×1, 6×2, 9×3 and 12×4 are square. Set the size under Layout in the card editor, or with `grid_options`:
+
+```yaml
+grid_options:
+  columns: 6
+  rows: 2
+```
+
+A few things to know:
+
+- Home Assistant sets minimum sizes. A Tile card is at least 6 columns wide, and a Weather Forecast card showing the forecast is at least 3 rows tall. Use 12×4 for a wide Weather Forecast tile.
+- Only use the `tile` class on vertical Tile cards. The section grid can't tell whether a Tile card is vertical, so a horizontal one gets stretched.
+- Other cards in the same section keep their normal height.
 
 ## Live Tile Templates
 
