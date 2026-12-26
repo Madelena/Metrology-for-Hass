@@ -153,6 +153,8 @@ ________________________________________Common Base (Do Not Use): &common-colors
   masonry-view-card-margin: "1px"
   # masonry-view-card-margin: "2px 1px" # Temporary fix until layout-card updated
   grid-card-gap: "2px"
+  # Vertical and horizontal stacks both fall back to this.
+  stack-card-gap: "2px"
 
   # Narrower than HA's 500px so square tiles stay tile sized. Tile sizing
   # is under SECTIONS.
